@@ -26,15 +26,13 @@ export function useLooks() {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed: Look[] = JSON.parse(stored);
-        if (parsed.length < seedLooks.length) {
-          setLooks(seedLooks);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(seedLooks));
-        } else {
+        if (Array.isArray(parsed) && parsed.length > 0) {
           setLooks(parsed);
+        } else {
+          setLooks(seedLooks);
         }
       } else {
         setLooks(seedLooks);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(seedLooks));
       }
     } catch {
       setLooks(seedLooks);
