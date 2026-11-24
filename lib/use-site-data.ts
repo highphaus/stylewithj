@@ -90,18 +90,16 @@ export function useSiteData() {
       if (storedServices) {
         try {
           const parsed = JSON.parse(storedServices);
-          if (Array.isArray(parsed) && parsed.length >= seedServices.length) {
+          if (Array.isArray(parsed) && parsed.length > 0) {
             setServices(parsed);
           } else {
             setServices(seedServices);
-            safeSetItem(SERVICES_KEY, JSON.stringify(seedServices));
           }
         } catch {
           setServices(seedServices);
         }
       } else {
         setServices(seedServices);
-        safeSetItem(SERVICES_KEY, JSON.stringify(seedServices));
       }
 
       const storedAudiences = localStorage.getItem(AUDIENCES_KEY);
@@ -114,14 +112,10 @@ export function useSiteData() {
       if (storedTransformations) {
         try {
           const parsed = JSON.parse(storedTransformations);
-          if (Array.isArray(parsed)) {
-            const merged = [...parsed];
-            seedTransformations.forEach(seed => {
-              if (!merged.some(m => m.id === seed.id)) {
-                merged.push(seed);
-              }
-            });
-            setTransformations(merged);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setTransformations(parsed);
+          } else {
+            setTransformations(seedTransformations);
           }
         } catch {
           setTransformations(seedTransformations);
@@ -164,7 +158,7 @@ export function useSiteData() {
             setTestimonials(d.testimonials);
             safeSetItem(TESTIMONIALS_KEY, JSON.stringify(d.testimonials));
           }
-          if (d.services && Array.isArray(d.services) && d.services.length >= seedServices.length) {
+          if (d.services && Array.isArray(d.services)) {
             setServices(d.services);
             safeSetItem(SERVICES_KEY, JSON.stringify(d.services));
           }
@@ -426,19 +420,9 @@ export function useSiteData() {
     safeSetItem(CTA_BANNER_KEY, JSON.stringify(seedCtaBanner));
     safeSetItem(RESPONSIVE_KEY, JSON.stringify(seedResponsiveConfig));
 
-    syncToServer('all', {
-      hero: seedHeroContent,
-      about: seedAboutContent,
-      meet: seedMeetContent,
-      contact: seedContactContent,
-      testimonials: seedTestimonials,
-      services: seedServices,
-      audiences: seedAudiences,
-      articles: seedArticles,
-      transformations: seedTransformations,
-      ctaBanner: seedCtaBanner,
-      responsive: seedResponsiveConfig,
-    });
+    // Safely reset local browser state only; do NOT sync hardcoded seeds to server
+    // Server production records are protected from accidental wipe
+    console.info('[useSiteData] Local view reset to seed defaults. Production database remains protected.');
   }, []);
 
   return {
