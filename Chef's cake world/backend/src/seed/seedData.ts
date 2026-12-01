@@ -216,11 +216,43 @@ export const seedDatabase = async () => {
     // 4. Categories
     const categoriesData = [
       {
+        name: 'Fresh Cream Cake',
+        slug: 'fresh-cream-cakes',
+        description: 'Light, soft sponge cakes layered with fresh whipped dairy cream.',
+        image: '/hero section/389b2411a02123d77893478f9f904dee.jpg',
+        displayOrder: 1,
+        isActive: true
+      },
+      {
+        name: 'Fruit Cake',
+        slug: 'fruit-cakes',
+        description: 'Fresh seasonal fruit and berry cakes with smooth light cream.',
+        image: '/hero section/c3704644895e682030e64e6b28158764.jpg',
+        displayOrder: 2,
+        isActive: true
+      },
+      {
+        name: 'CheeseCake',
+        slug: 'cheesecakes',
+        description: 'Rich, creamy baked cheesecakes topped with blueberry, biscoff, and berries.',
+        image: '/Cakes/38499c1ae99d95bfe134d660e4c5d6ea.jpg',
+        displayOrder: 3,
+        isActive: true
+      },
+      {
+        name: 'Premium Cake',
+        slug: 'premium-cakes',
+        description: 'Signature Belgian dark chocolate, hazelnut, and celebration cakes.',
+        image: '/hero section/e2d1f099b04a18a0449fd8992bf96653.jpg',
+        displayOrder: 4,
+        isActive: true
+      },
+      {
         name: 'Birthday Cakes',
         slug: 'birthday-cakes',
         description: 'Vibrant handcrafted celebration cakes designed to turn birthdays into cherished memories.',
         image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=80&w=800&auto=format&fit=crop',
-        displayOrder: 1,
+        displayOrder: 5,
         isActive: true
       },
       {
@@ -280,10 +312,10 @@ export const seedDatabase = async () => {
         isActive: true
       },
       {
-        name: 'Artisan Pastries',
+        name: 'Pastries',
         slug: 'pastries',
-        description: 'Individual artisanal pastry slices layered with pure Callebaut chocolate, fresh mascarpone, and fruit compotes.',
-        image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800&auto=format&fit=crop',
+        description: 'Freshly made single pastry slices layered with chocolate and cream.',
+        image: '/Pastries/DSC_3185.JPG',
         displayOrder: 9,
         isActive: true
       },
@@ -494,14 +526,13 @@ export const seedDatabase = async () => {
       },
       // Pastries
       {
-        name: 'Signature Belgian Chocolate Truffle Pastry',
+        name: 'Belgian Chocolate Truffle Pastry',
         slug: 'signature-belgian-chocolate-truffle-pastry',
-        description: 'Layers of moist cocoa sponge soaked in sugar syrup, smothered in rich 70% Callebaut Belgian dark chocolate ganache with crisp cocoa pearls.',
+        description: 'Moist dark chocolate sponge layered with smooth Belgian chocolate cream and rich cocoa glaze.',
         category: categoryMap['pastries'] || categoryMap['chocolate-cakes'],
         basePrice: 129,
         images: [
-          'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800&auto=format&fit=crop',
-          'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?q=80&w=800&auto=format&fit=crop'
+          '/Pastries/DSC_3185.JPG'
         ],
         availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
         availableFlavours: ['Belgian Dark Truffle', 'Dutch Milk Chocolate'],
@@ -519,18 +550,17 @@ export const seedDatabase = async () => {
       {
         name: 'Red Velvet Cream Cheese Pastry',
         slug: 'red-velvet-cream-cheese-pastry',
-        description: 'Tender crimson sponge infused with Madagascar vanilla, layered with whipped Philadelphia cream cheese frosting and velvet cake crumble.',
+        description: 'Soft red velvet and vanilla sponge layered with fresh whipped cream cheese and marbled glaze.',
         category: categoryMap['pastries'] || categoryMap['anniversary-cakes'],
         basePrice: 139,
         images: [
-          'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?q=80&w=800&auto=format&fit=crop',
-          'https://images.unsplash.com/photo-1616031037011-087161033a2a?q=80&w=800&auto=format&fit=crop'
+          '/Pastries/DSC_3183.JPG'
         ],
         availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
-        availableFlavours: ['Classic Cream Cheese', 'White Chocolate Infusion'],
+        availableFlavours: ['Classic Cream Cheese', 'White Chocolate Cream'],
         egglessAvailable: true,
         eggOptionAvailable: true,
-        ingredients: ['Philadelphia Cream Cheese', 'Cocoa Butter', 'Fresh Buttermilk', 'Beetroot Extract'],
+        ingredients: ['Cream Cheese', 'Cocoa Butter', 'Fresh Buttermilk', 'Natural Vanilla'],
         allergens: ['Dairy', 'Gluten'],
         preparationTimeHours: 1,
         isBestSeller: true,
@@ -540,22 +570,21 @@ export const seedDatabase = async () => {
         reviewCount: 145
       },
       {
-        name: 'Blueberry Mascarpone Cheesecake Pastry',
-        slug: 'blueberry-mascarpone-cheesecake-pastry',
-        description: 'Velvety baked New York style cheesecake slice on a buttery graham biscuit crust, crowned with French wild blueberry coulis.',
+        name: 'White Forest Cherry Pastry',
+        slug: 'white-forest-cherry-pastry',
+        description: 'Light vanilla sponge layered with whipped dairy cream, white chocolate flakes, and a red cherry on top.',
         category: categoryMap['pastries'] || categoryMap['birthday-cakes'],
-        basePrice: 159,
+        basePrice: 119,
         images: [
-          'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=800&auto=format&fit=crop',
-          'https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=800&auto=format&fit=crop'
+          '/Pastries/DSC_3168.JPG'
         ],
         availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
-        availableFlavours: ['Wild Blueberry Compote'],
+        availableFlavours: ['Classic White Forest'],
         egglessAvailable: true,
-        eggOptionAvailable: false,
-        ingredients: ['Italian Mascarpone', 'Cream Cheese', 'Wild Blueberries', 'Graham Cracker Crust'],
+        eggOptionAvailable: true,
+        ingredients: ['White Chocolate Flakes', 'Fresh Whipped Cream', 'Vanilla Sponge', 'Sweet Cherries'],
         allergens: ['Dairy', 'Gluten'],
-        preparationTimeHours: 2,
+        preparationTimeHours: 1,
         isBestSeller: true,
         isFeatured: true,
         isActive: true,
@@ -563,20 +592,20 @@ export const seedDatabase = async () => {
         reviewCount: 96
       },
       {
-        name: 'Lotus Biscoff Speculoos Pastry',
-        slug: 'lotus-biscoff-speculoos-pastry',
-        description: 'Spiced cinnamon speculoos sponge layered with creamy Lotus Biscoff spread mousse and finished with crunchy caramelized biscuit crumb.',
+        name: 'Caramel Nut Crunch Pastry',
+        slug: 'caramel-almond-crunch-pastry',
+        description: 'Soft sponge layered with smooth butterscotch cream, golden caramel glaze, and roasted crushed nuts.',
         category: categoryMap['pastries'] || categoryMap['designer-cakes'],
         basePrice: 149,
         images: [
-          'https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=80&w=800&auto=format&fit=crop'
+          '/Pastries/DSC_3189.JPG'
         ],
         availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
-        availableFlavours: ['Original Lotus Biscoff'],
+        availableFlavours: ['Caramel Nut Crunch'],
         egglessAvailable: true,
         eggOptionAvailable: false,
-        ingredients: ['Lotus Biscoff Cookies', 'Biscoff Spread', 'Fresh Cream', 'Sea Salt Butter'],
-        allergens: ['Dairy', 'Gluten', 'Soy'],
+        ingredients: ['Golden Caramel', 'Roasted Cashews & Almonds', 'Fresh Cream', 'Vanilla Sponge'],
+        allergens: ['Dairy', 'Gluten', 'Nuts'],
         preparationTimeHours: 1,
         isBestSeller: true,
         isFeatured: false,
@@ -585,48 +614,114 @@ export const seedDatabase = async () => {
         reviewCount: 110
       },
       {
-        name: 'German Black Forest Gateau Pastry',
+        name: 'German Black Forest Pastry',
         slug: 'german-black-forest-gateau-pastry',
-        description: 'Traditional European recipe made with cocoa sponge soaked in dark cherry compote, fresh whipped cream, and shaved Belgian chocolate curls.',
+        description: 'Classic chocolate sponge layered with fresh whipped cream, dark chocolate curls, and a juicy cherry.',
         category: categoryMap['pastries'] || categoryMap['birthday-cakes'],
         basePrice: 119,
         images: [
-          'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?q=80&w=800&auto=format&fit=crop'
+          '/Pastries/DSC_3174.JPG'
         ],
         availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
         availableFlavours: ['Classic Black Forest'],
         egglessAvailable: true,
         eggOptionAvailable: true,
-        ingredients: ['Dark Cherries', 'Dark Chocolate Shavings', 'Fresh Heavy Cream', 'Cocoa Sponge'],
+        ingredients: ['Dark Cherries', 'Dark Chocolate Curls', 'Fresh Heavy Cream', 'Cocoa Sponge'],
         allergens: ['Dairy', 'Gluten'],
         preparationTimeHours: 1,
-        isBestSeller: false,
+        isBestSeller: true,
         isFeatured: false,
         isActive: true,
-        averageRating: 4.82,
+        averageRating: 4.86,
         reviewCount: 88
       },
       {
-        name: 'Ratnagiri Alphonso Mango Mousse Pastry',
-        slug: 'mango-alphonso-mousse-pastry',
-        description: 'Sun-ripened Alphonso mango mousse over tender vanilla sponge, glazed with tropical mango nectar and white chocolate curls.',
+        name: 'Pistachio Chocolate Truffle Pastry',
+        slug: 'pistachio-chocolate-truffle-pastry',
+        description: 'Rich chocolate cake layers filled with milk chocolate cream and finished with roasted green pistachio bits.',
         category: categoryMap['pastries'] || categoryMap['birthday-cakes'],
-        basePrice: 129,
+        basePrice: 149,
         images: [
-          'https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=800&auto=format&fit=crop'
+          '/Pastries/DSC_3169.JPG'
         ],
         availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
-        availableFlavours: ['Alphonso Mango Mousse'],
+        availableFlavours: ['Pistachio Chocolate'],
         egglessAvailable: true,
-        eggOptionAvailable: false,
-        ingredients: ['Alphonso Mango Puree', 'Tahitian Vanilla', 'Light Dairy Cream', 'White Chocolate'],
+        eggOptionAvailable: true,
+        ingredients: ['Roasted Pistachios', 'Belgian Cocoa', 'Milk Chocolate Cream', 'Chocolate Sponge'],
+        allergens: ['Dairy', 'Gluten', 'Nuts'],
+        preparationTimeHours: 1,
+        isBestSeller: false,
+        isFeatured: true,
+        isActive: true,
+        averageRating: 4.91,
+        reviewCount: 74
+      },
+      {
+        name: 'White Chocolate Marble Pastry',
+        slug: 'white-chocolate-marble-pastry',
+        description: 'Vanilla and chocolate sponge layers with creamy crunch filling and a smooth white chocolate marble glaze.',
+        category: categoryMap['pastries'] || categoryMap['birthday-cakes'],
+        basePrice: 139,
+        images: [
+          '/Pastries/DSC_3172.JPG'
+        ],
+        availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
+        availableFlavours: ['White Chocolate Marble'],
+        egglessAvailable: true,
+        eggOptionAvailable: true,
+        ingredients: ['White Chocolate Glaze', 'Cocoa Sponge', 'Vanilla Cream', 'Choco Chips'],
         allergens: ['Dairy', 'Gluten'],
         preparationTimeHours: 1,
         isBestSeller: false,
         isFeatured: false,
         isActive: true,
         averageRating: 4.88,
-        reviewCount: 74
+        reviewCount: 62
+      },
+      {
+        name: 'Toasted Coconut & Cocoa Pastry',
+        slug: 'toasted-coconut-cocoa-pastry',
+        description: 'Layered vanilla and dark cocoa sponge with creamy caramel frosting topped with golden toasted flakes.',
+        category: categoryMap['pastries'] || categoryMap['birthday-cakes'],
+        basePrice: 135,
+        images: [
+          '/Pastries/DSC_3170.JPG'
+        ],
+        availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
+        availableFlavours: ['Caramel & Cocoa Cream'],
+        egglessAvailable: true,
+        eggOptionAvailable: true,
+        ingredients: ['Toasted Flakes', 'Cocoa Sponge', 'Fresh Dairy Cream', 'Light Caramel'],
+        allergens: ['Dairy', 'Gluten'],
+        preparationTimeHours: 1,
+        isBestSeller: false,
+        isFeatured: false,
+        isActive: true,
+        averageRating: 4.85,
+        reviewCount: 54
+      },
+      {
+        name: 'Rainbow Layered Cream Pastry',
+        slug: 'rainbow-layered-cream-pastry',
+        description: 'Vibrant multi-colored vanilla sponge layers filled with fresh dairy cream and finished with a soft pastel glaze.',
+        category: categoryMap['pastries'] || categoryMap['birthday-cakes'],
+        basePrice: 145,
+        images: [
+          '/Pastries/DSC_3191.JPG'
+        ],
+        availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
+        availableFlavours: ['Classic Vanilla Rainbow'],
+        egglessAvailable: true,
+        eggOptionAvailable: false,
+        ingredients: ['Fresh Vanilla Sponge', 'Whipped Dairy Cream', 'White Chocolate Glaze'],
+        allergens: ['Dairy', 'Gluten'],
+        preparationTimeHours: 1,
+        isBestSeller: true,
+        isFeatured: false,
+        isActive: true,
+        averageRating: 4.93,
+        reviewCount: 91
       },
       // Sweets & Desserts
       {

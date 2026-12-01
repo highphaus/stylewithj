@@ -1,4 +1,5 @@
 import { Response } from 'express';
+import mongoose from 'mongoose';
 import { Cart } from '../models/Cart.js';
 import { Product } from '../models/Product.js';
 import { Coupon } from '../models/Coupon.js';
@@ -75,6 +76,7 @@ export const addToCart = async (req: AuthenticatedRequest, res: Response): Promi
 
     const {
       productId,
+      productSlug,
       selectedWeight = '0.5 kg',
       selectedFlavour = 'Belgian Chocolate Truffle',
       isEggless = true,
@@ -84,11 +86,19 @@ export const addToCart = async (req: AuthenticatedRequest, res: Response): Promi
       quantity = 1
     } = req.body;
 
-    const product = await Product.findById(productId);
+    let product = null;
+    if (productId && mongoose.Types.ObjectId.isValid(productId)) {
+      product = await Product.findById(productId);
+    }
+    if (!product && productSlug) {
+      product = await Product.findOne({ slug: productSlug });
+    }
     if (!product || !product.isActive) {
       res.status(404).json({ success: false, message: 'Selected cake is no longer available.' });
       return;
     }
+
+    const resolvedProductId = product._id.toString();
 
     // Secure price calculation from DB
     const calculatedUnitPrice = calculateVariantPrice(product.basePrice, selectedWeight);
@@ -107,7 +117,7 @@ export const addToCart = async (req: AuthenticatedRequest, res: Response): Promi
     // Check if duplicate item variation exists
     const existingIndex = cart.items.findIndex(
       (item: any) =>
-        item.productId.toString() === productId &&
+        item.productId.toString() === resolvedProductId &&
         item.selectedWeight === selectedWeight &&
         item.selectedFlavour === selectedFlavour &&
         item.isEggless === isEggless &&

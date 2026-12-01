@@ -1,6 +1,16 @@
 import { Request, Response } from 'express';
 import { Product } from '../models/Product.js';
 import { Category } from '../models/Category.js';
+import { Review } from '../models/Review.js';
+import { AuthenticatedRequest } from '../middleware/authMiddleware.js';
+
+const resolveActiveProduct = async (slugOrId: string) => {
+  let product = await Product.findOne({ slug: slugOrId, isActive: true });
+  if (!product && slugOrId.match(/^[0-9a-fA-F]{24}$/)) {
+    product = await Product.findOne({ _id: slugOrId, isActive: true });
+  }
+  return product;
+};
 
 export const getProducts = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -98,7 +108,11 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
 export const getProductBySlug = async (req: Request, res: Response): Promise<void> => {
   try {
     const { slug } = req.params;
-    const product = await Product.findOne({ slug, isActive: true }).populate('category', 'name slug');
+    let product = await Product.findOne({ slug, isActive: true }).populate('category', 'name slug');
+
+    if (!product && slug.match(/^[0-9a-fA-F]{24}$/)) {
+      product = await Product.findOne({ _id: slug, isActive: true }).populate('category', 'name slug');
+    }
 
     if (!product) {
       res.status(404).json({ success: false, message: 'Product not found.' });
@@ -156,6 +170,75 @@ export const deleteProduct = async (req: Request, res: Response): Promise<void> 
     res.status(200).json({ success: true, message: 'Product deactivated successfully' });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error deleting product' });
+  }
+};
+
+export const getProductReviews = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const product = await resolveActiveProduct(req.params.slug);
+    if (!product) {
+      res.status(200).json({ success: true, reviews: [] });
+      return;
+    }
+
+    const reviews = await Review.find({ productId: product._id, isApproved: true })
+      .sort({ createdAt: -1 })
+      .limit(30)
+      .lean();
+
+    res.status(200).json({ success: true, reviews });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Error fetching product reviews' });
+  }
+};
+
+export const createProductReview = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const product = await resolveActiveProduct(req.params.slug);
+    if (!product) {
+      res.status(404).json({ success: false, message: 'Product not found.' });
+      return;
+    }
+
+    const rating = Number(req.body.rating);
+    const title = String(req.body.title || '').trim();
+    const comment = String(req.body.comment || '').trim();
+    const location = String(req.body.location || '').trim();
+    const userName = String(req.body.userName || req.user?.name || '').trim();
+
+    if (!userName || !title || !comment || Number.isNaN(rating) || rating < 1 || rating > 5) {
+      res.status(400).json({
+        success: false,
+        message: 'Please provide your name, a star rating (1 to 5), title, and review message.'
+      });
+      return;
+    }
+
+    const review = await Review.create({
+      productId: product._id,
+      userId: req.user?._id || null,
+      userName,
+      rating: Math.round(rating),
+      title,
+      comment,
+      location,
+      isApproved: true
+    });
+
+    const stats = await Review.aggregate([
+      { $match: { productId: product._id, isApproved: true } },
+      { $group: { _id: '$productId', avg: { $avg: '$rating' }, count: { $sum: 1 } } }
+    ]);
+
+    if (stats.length > 0) {
+      product.averageRating = Number(stats[0].avg.toFixed(2));
+      product.reviewCount = Math.max(product.reviewCount || 0, stats[0].count);
+      await product.save();
+    }
+
+    res.status(201).json({ success: true, review });
+  } catch (error: any) {
+    res.status(400).json({ success: false, message: error.message || 'Error saving review' });
   }
 };
 
