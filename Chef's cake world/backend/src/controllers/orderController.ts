@@ -280,3 +280,29 @@ export const updateOrderStatus = async (req: AuthenticatedRequest, res: Response
   }
 };
 
+export const getBranchOrders = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const branchKey = String(req.params.branchCode || '').trim();
+    const branchDoc = branchKey.match(/^[0-9a-fA-F]{24}$/)
+      ? await Branch.findById(branchKey)
+      : await Branch.findOne({ branchCode: branchKey.toUpperCase() });
+
+    const shortToken = branchDoc
+      ? branchDoc.name.replace(/^Chef's Cake World[\s,\-]+/i, '').trim()
+      : branchKey;
+
+    const orders = await Order.find({
+      $or: [
+        ...(branchDoc ? [{ 'branch.branchId': branchDoc._id }] : []),
+        { 'branch.branchName': { $regex: shortToken, $options: 'i' } }
+      ]
+    })
+      .sort({ createdAt: -1 })
+      .limit(100);
+
+    res.status(200).json({ success: true, orders });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Error fetching branch orders' });
+  }
+};
+

@@ -25,11 +25,27 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
       sort,
       isBestSeller,
       isFeatured,
+      branchCode,
+      includeInactive,
       page = 1,
-      limit = 12
+      limit = 50
     } = req.query;
 
-    const filter: any = { isActive: true };
+    const filter: any = {};
+    if (includeInactive !== 'true') {
+      filter.isActive = true;
+    }
+
+    if (branchCode) {
+      filter.$and = filter.$and || [];
+      filter.$and.push({
+        $or: [
+          { availableBranches: { $exists: false } },
+          { availableBranches: { $size: 0 } },
+          { availableBranches: String(branchCode).toUpperCase() }
+        ]
+      });
+    }
 
     if (category) {
       const catDoc = await Category.findOne({ slug: category });
@@ -78,7 +94,7 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
     else if (sort === 'newest') sortOptions = { createdAt: -1 };
 
     const pageNum = Math.max(1, Number(page));
-    const limitNum = Math.max(1, Math.min(50, Number(limit)));
+    const limitNum = Math.max(1, Math.min(200, Number(limit)));
     const skip = (pageNum - 1) * limitNum;
 
     const [products, totalCount] = await Promise.all([
@@ -138,8 +154,37 @@ export const getProductBySlug = async (req: Request, res: Response): Promise<voi
 
 export const createProduct = async (req: Request, res: Response): Promise<void> => {
   try {
-    const product = await Product.create(req.body);
-    res.status(201).json({ success: true, message: 'Product created successfully', product });
+    const body = { ...req.body };
+
+    if (!body.slug && body.name) {
+      const baseSlug = String(body.name)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      body.slug = `${baseSlug}-${Date.now().toString(36)}`;
+    }
+
+    // Resolve category slug or fallback to first active category when omitted
+    if (!body.category || !String(body.category).match(/^[0-9a-fA-F]{24}$/)) {
+      const categorySlug = typeof body.category === 'string' ? body.category : body.categorySlug;
+      let catDoc = categorySlug ? await Category.findOne({ slug: categorySlug }) : null;
+      if (!catDoc) {
+        catDoc = await Category.findOne({ isActive: true });
+      }
+      if (!catDoc) {
+        catDoc = await Category.create({
+          name: 'Celebration Cakes',
+          slug: 'celebration-cakes',
+          description: 'Freshly baked celebration cakes.',
+          isActive: true
+        });
+      }
+      body.category = catDoc._id;
+    }
+
+    const product = await Product.create(body);
+    const populated = await Product.findById(product._id).populate('category', 'name slug');
+    res.status(201).json({ success: true, message: 'Product created successfully', product: populated || product });
   } catch (error: any) {
     res.status(400).json({ success: false, message: error.message || 'Error creating product' });
   }
@@ -148,7 +193,19 @@ export const createProduct = async (req: Request, res: Response): Promise<void> 
 export const updateProduct = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
-    const product = await Product.findByIdAndUpdate(id, req.body, { new: true, runValidators: true });
+    const body = { ...req.body };
+
+    if (body.category && !String(body.category).match(/^[0-9a-fA-F]{24}$/)) {
+      const catSlug = typeof body.category === 'string' ? body.category : body.category?.slug;
+      const catDoc = catSlug ? await Category.findOne({ slug: catSlug }) : null;
+      if (catDoc) {
+        body.category = catDoc._id;
+      } else {
+        delete body.category;
+      }
+    }
+
+    const product = await Product.findByIdAndUpdate(id, body, { new: true, runValidators: true }).populate('category', 'name slug');
     if (!product) {
       res.status(404).json({ success: false, message: 'Product not found' });
       return;
@@ -162,12 +219,15 @@ export const updateProduct = async (req: Request, res: Response): Promise<void> 
 export const deleteProduct = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
-    const product = await Product.findByIdAndUpdate(id, { isActive: false }, { new: true });
+    const product =
+      req.query.hard === 'true'
+        ? await Product.findByIdAndDelete(id)
+        : await Product.findByIdAndUpdate(id, { isActive: false }, { new: true });
     if (!product) {
       res.status(404).json({ success: false, message: 'Product not found' });
       return;
     }
-    res.status(200).json({ success: true, message: 'Product deactivated successfully' });
+    res.status(200).json({ success: true, message: 'Product deleted successfully' });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error deleting product' });
   }

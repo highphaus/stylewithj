@@ -128,3 +128,110 @@ export const getAuditLogs = async (req: AuthenticatedRequest, res: Response): Pr
   }
 };
 
+export const getStoreAdmins = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const admins = await User.find({
+      role: { $in: [UserRole.BRANCH_MANAGER, UserRole.BRANCH_STAFF] }
+    })
+      .select('-password')
+      .populate('branchId', 'name branchCode city')
+      .sort({ createdAt: -1 });
+
+    res.status(200).json({ success: true, storeAdmins: admins });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Error fetching store admins' });
+  }
+};
+
+export const createStoreAdmin = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const { name, email, phone, password, branchCode, role = UserRole.BRANCH_MANAGER, isActive = true } = req.body;
+
+    if (!name || !email || !phone || !password || !branchCode) {
+      res.status(400).json({
+        success: false,
+        message: 'Name, email, phone, password, and assigned branch code are required.'
+      });
+      return;
+    }
+
+    const cleanCode = String(branchCode).toUpperCase().trim();
+    const branchDoc = await Branch.findOne({ branchCode: cleanCode });
+
+    const existing = await User.findOne({
+      $or: [{ email: String(email).toLowerCase().trim() }, { phone: String(phone).trim() }]
+    });
+
+    if (existing) {
+      res.status(400).json({ success: false, message: 'A user with this email or phone already exists.' });
+      return;
+    }
+
+    const storeAdmin = await User.create({
+      name: String(name).trim(),
+      email: String(email).toLowerCase().trim(),
+      phone: String(phone).trim(),
+      password: String(password),
+      role: role === UserRole.BRANCH_STAFF ? UserRole.BRANCH_STAFF : UserRole.BRANCH_MANAGER,
+      branchId: branchDoc?._id || null,
+      branchCode: cleanCode,
+      isActive: Boolean(isActive)
+    });
+
+    const sanitized = await User.findById(storeAdmin._id).select('-password').populate('branchId', 'name branchCode city');
+    res.status(201).json({ success: true, message: 'Store admin assigned successfully.', storeAdmin: sanitized });
+  } catch (error: any) {
+    res.status(400).json({ success: false, message: error.message || 'Error assigning store admin' });
+  }
+};
+
+export const updateStoreAdmin = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const { id } = req.params;
+    const { name, email, phone, password, branchCode, role, isActive } = req.body;
+
+    const user = await User.findById(id).select('+password');
+    if (!user) {
+      res.status(404).json({ success: false, message: 'Store admin account not found' });
+      return;
+    }
+
+    if (name !== undefined) user.name = String(name).trim();
+    if (email !== undefined) user.email = String(email).toLowerCase().trim();
+    if (phone !== undefined) user.phone = String(phone).trim();
+    if (isActive !== undefined) user.isActive = Boolean(isActive);
+    if (role && [UserRole.BRANCH_MANAGER, UserRole.BRANCH_STAFF].includes(role)) {
+      user.role = role;
+    }
+    if (branchCode !== undefined) {
+      const cleanCode = String(branchCode).toUpperCase().trim();
+      const branchDoc = await Branch.findOne({ branchCode: cleanCode });
+      user.branchCode = cleanCode;
+      user.branchId = branchDoc?._id || undefined;
+    }
+    if (password && String(password).trim().length >= 6) {
+      user.password = String(password).trim();
+    }
+
+    await user.save();
+    const sanitized = await User.findById(user._id).select('-password').populate('branchId', 'name branchCode city');
+    res.status(200).json({ success: true, message: 'Store admin updated successfully.', storeAdmin: sanitized });
+  } catch (error: any) {
+    res.status(400).json({ success: false, message: error.message || 'Error updating store admin' });
+  }
+};
+
+export const deleteStoreAdmin = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const { id } = req.params;
+    const deleted = await User.findByIdAndDelete(id);
+    if (!deleted) {
+      res.status(404).json({ success: false, message: 'Store admin account not found' });
+      return;
+    }
+    res.status(200).json({ success: true, message: 'Store admin unassigned and removed.' });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message || 'Error removing store admin' });
+  }
+};
+

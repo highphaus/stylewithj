@@ -17,6 +17,7 @@ export interface IUserDocument extends Document {
   password?: string;
   role: UserRole;
   branchId?: mongoose.Types.ObjectId;
+  branchCode?: string;
   isActive: boolean;
   addresses?: mongoose.Types.ObjectId[];
   comparePassword(enteredPassword: string): Promise<boolean>;
@@ -37,6 +38,7 @@ const userSchema = new Schema<IUserDocument>(
       index: true
     },
     branchId: { type: Schema.Types.ObjectId, ref: 'Branch', default: null },
+    branchCode: { type: String, uppercase: true, trim: true, default: null },
     isActive: { type: Boolean, default: true }
   },
   { timestamps: true }

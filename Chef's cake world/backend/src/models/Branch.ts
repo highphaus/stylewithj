@@ -32,6 +32,9 @@ export interface IBranchDocument extends Document {
   serviceablePincodes: string[];
   deliveryZones: IDeliveryZone[];
   openingHours: string;
+  landmark?: string;
+  image?: string;
+  imageZoomOut?: boolean;
   operatingDays: string[];
   branchManager?: mongoose.Types.ObjectId;
   deliverySlots: IDeliverySlot[];
@@ -64,6 +67,9 @@ const branchSchema = new Schema<IBranchDocument>(
       }
     ],
     openingHours: { type: String, default: '09:00 AM - 11:00 PM' },
+    landmark: { type: String, default: '' },
+    image: { type: String, default: '/story/ccstory23.jpg' },
+    imageZoomOut: { type: Boolean, default: false },
     operatingDays: { type: [String], default: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] },
     branchManager: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     deliverySlots: [

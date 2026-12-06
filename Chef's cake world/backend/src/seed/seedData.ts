@@ -59,30 +59,11 @@ export const seedDatabase = async () => {
       console.log('[Seed] Super Admin user created: admin@chefscakeworld.com / AdminPassword@123');
     }
 
-    // 3. Branches
+    // 3. Total 7 Active Branches
     const branchesData = [
       {
-        branchCode: 'CCW-KL-01',
-        name: "Chef's Cake World - Alamcode",
-        address: 'Near Alamcode Junction, Attingal',
-        city: 'Attingal',
-        state: 'Kerala',
-        pincode: '695102',
-        phone: '+91 98479 60677',
-        email: 'alamcode@chefscakeworld.com',
-        coordinates: { lat: 8.7092, lng: 76.8285 },
-        serviceablePincodes: ['695102', '695101', '695103', '695104'],
-        deliveryZones: [
-          { pincode: '695102', deliveryFee: 40, estimatedDeliveryHours: 2, minOrderValue: 399 },
-          { pincode: '695101', deliveryFee: 49, estimatedDeliveryHours: 2, minOrderValue: 499 }
-        ],
-        openingHours: '09:00 AM - 10:30 PM',
-        operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        isActive: true
-      },
-      {
         branchCode: 'CCW-KL-02',
-        name: "Chef's Cake World - Ambalathinkara",
+        name: "Chef's Cake World, Ambalathinkara",
         address: 'Ambalathinkara, Kazhakootam',
         city: 'Kazhakootam',
         state: 'Kerala',
@@ -90,17 +71,18 @@ export const seedDatabase = async () => {
         phone: '+91 70252 17777',
         email: 'ambalathinkara@chefscakeworld.com',
         coordinates: { lat: 8.5721, lng: 76.8682 },
-        serviceablePincodes: ['695582', '695581', '695583'],
+        serviceablePincodes: ['695582', '695581', '695583', '695584', '695585', '695586'],
         deliveryZones: [
           { pincode: '695582', deliveryFee: 40, estimatedDeliveryHours: 2, minOrderValue: 399 }
         ],
         openingHours: '09:00 AM - 11:00 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        image: '/Branches/Ambalathinkara.webp',
         isActive: true
       },
       {
         branchCode: 'CCW-KL-03',
-        name: "Chef's Cake World - Kumarapuram",
+        name: "Chef's Cake World, Kumarapuram",
         address: 'Kumarapuram, Medical College PO',
         city: 'Thiruvananthapuram',
         state: 'Kerala',
@@ -108,17 +90,18 @@ export const seedDatabase = async () => {
         phone: '+91 90722 22655',
         email: 'kumarapuram@chefscakeworld.com',
         coordinates: { lat: 8.5147, lng: 76.9284 },
-        serviceablePincodes: ['695011', '695033', '695004'],
+        serviceablePincodes: ['695011', '695033', '695037', '695024', '695035', '695001', '695004', '695014', '695030'],
         deliveryZones: [
           { pincode: '695011', deliveryFee: 40, estimatedDeliveryHours: 2, minOrderValue: 399 }
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        image: '/Branches/Kumarapuram.jpg',
         isActive: true
       },
       {
         branchCode: 'CCW-KL-04',
-        name: "Chef's Cake World - Ulloor",
+        name: "Chef's Cake World, Ulloor",
         address: 'Ulloor Junction, Medical College Road',
         city: 'Thiruvananthapuram',
         state: 'Kerala',
@@ -126,17 +109,18 @@ export const seedDatabase = async () => {
         phone: '+91 80866 66207',
         email: 'ulloor@chefscakeworld.com',
         coordinates: { lat: 8.5303, lng: 76.9208 },
-        serviceablePincodes: ['695011', '695017', '695015'],
+        serviceablePincodes: ['695011', '695017', '695015', '695016', '695081', '695044', '695031', '695005'],
         deliveryZones: [
           { pincode: '695011', deliveryFee: 40, estimatedDeliveryHours: 2, minOrderValue: 399 }
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        image: '/Branches/Ulloor.webp',
         isActive: true
       },
       {
         branchCode: 'CCW-KL-05',
-        name: "Chef's Cake World - Vattappara",
+        name: "Chef's Cake World, Vattappara",
         address: 'Main Road, Vattappara',
         city: 'Thiruvananthapuram',
         state: 'Kerala',
@@ -144,17 +128,18 @@ export const seedDatabase = async () => {
         phone: '+91 97458 41777',
         email: 'vattappara@chefscakeworld.com',
         coordinates: { lat: 8.6015, lng: 76.9537 },
-        serviceablePincodes: ['695028', '695015', '695043'],
+        serviceablePincodes: ['695028', '695043', '695561', '695541', '695542', '695562'],
         deliveryZones: [
           { pincode: '695028', deliveryFee: 40, estimatedDeliveryHours: 2, minOrderValue: 399 }
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        image: '/Branches/Vattapaara.webp',
         isActive: true
       },
       {
         branchCode: 'CCW-KL-06',
-        name: "Chef's Cake World - Vetturoad",
+        name: "Chef's Cake World, Vetturoad",
         address: 'Vetturoad Junction, Kaniyapuram, Kazhakootam',
         city: 'Kazhakootam',
         state: 'Kerala',
@@ -162,17 +147,19 @@ export const seedDatabase = async () => {
         phone: '+91 89210 29932',
         email: 'vetturoad@chefscakeworld.com',
         coordinates: { lat: 8.583323, lng: 76.8626016 },
-        serviceablePincodes: ['695301', '695582', '695584'],
+        serviceablePincodes: ['695301', '695582', '695316', '695584', '695589', '695302'],
         deliveryZones: [
           { pincode: '695301', deliveryFee: 40, estimatedDeliveryHours: 2, minOrderValue: 399 }
         ],
         openingHours: '09:00 AM - 11:00 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        image: '/Branches/Vettu%20road.webp',
+        imageZoomOut: true,
         isActive: true
       },
       {
         branchCode: 'CCW-KL-07',
-        name: "Chef's Cake World - Attingal",
+        name: "Chef's Cake World, Attingal",
         address: 'Near KSRTC Bus Stand, Main Road, Attingal',
         city: 'Attingal',
         state: 'Kerala',
@@ -180,38 +167,56 @@ export const seedDatabase = async () => {
         phone: '+91 98479 60677',
         email: 'attingal@chefscakeworld.com',
         coordinates: { lat: 8.6965, lng: 76.8142 },
-        serviceablePincodes: ['695101', '695102', '695103', '695104', '695301'],
+        serviceablePincodes: ['695101', '695102', '695103', '695104', '695105', '695605', '695606', '695601', '695304', '695306', '695308', '695309'],
         deliveryZones: [
           { pincode: '695101', deliveryFee: 49, estimatedDeliveryHours: 2, minOrderValue: 499 }
         ],
         openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        image: '/hero section/389b2411a02123d77893478f9f904dee.jpg',
         isActive: true
       },
       {
-        branchCode: 'CCW-KL-08',
-        name: "Chef's Cake World - Kazhakootam",
-        address: 'Near Technopark Campus, Kazhakootam, Thiruvananthapuram',
-        city: 'Kazhakootam',
+        branchCode: 'CCW-KL-09',
+        name: "Chef's Cake World, Keezhthonnakkal",
+        address: 'Keezhthonnakkal Junction, NH66, Mangalapuram',
+        city: 'Thiruvananthapuram',
         state: 'Kerala',
-        pincode: '695582',
+        pincode: '695317',
         phone: '+91 89210 29932',
-        email: 'kazhakootam@chefscakeworld.com',
-        coordinates: { lat: 8.5686, lng: 76.8731 },
-        serviceablePincodes: ['695582', '695581', '695583', '695584', '695585'],
+        email: 'keezhthonnakkal@chefscakeworld.com',
+        coordinates: { lat: 8.6275, lng: 76.8542 },
+        serviceablePincodes: ['695317', '695316', '695302', '695313', '695305'],
         deliveryZones: [
-          { pincode: '695582', deliveryFee: 49, estimatedDeliveryHours: 2, minOrderValue: 499 }
+          { pincode: '695317', deliveryFee: 45, estimatedDeliveryHours: 2, minOrderValue: 399 }
         ],
-        openingHours: '09:00 AM - 11:00 PM',
+        openingHours: '09:00 AM - 10:30 PM',
         operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        image: '/Branches/Keezhthonnakkal.webp',
         isActive: true
       }
     ];
 
+    await Branch.updateMany({ branchCode: { $in: ['CCW-KL-01', 'CCW-KL-08'] } }, { isActive: false });
     for (const b of branchesData) {
-      await Branch.findOneAndUpdate({ branchCode: b.branchCode }, b, { upsert: true, new: true });
+      const savedBranch = await Branch.findOneAndUpdate({ branchCode: b.branchCode }, b, { upsert: true, new: true });
+      const mgrEmail = b.email.toLowerCase();
+      const existingMgr = await User.findOne({ email: mgrEmail });
+      if (!existingMgr && savedBranch) {
+        const shortName = b.name.replace(/^Chef's Cake World,\s*/i, '').trim();
+        await User.create({
+          name: `${shortName} Store Admin`,
+          email: mgrEmail,
+          phone: `+91 9000000${b.branchCode.slice(-2)}`.padEnd(13, '0'),
+          password: 'Store@123',
+          role: UserRole.BRANCH_MANAGER,
+          branchId: savedBranch._id,
+          branchCode: b.branchCode,
+          isActive: true
+        });
+      }
     }
-    console.log('[Seed] Branches upserted');
+    console.log('[Seed] 7 Active Branches & Store Admins upserted');
 
     // 4. Categories
     const categoriesData = [
@@ -235,7 +240,7 @@ export const seedDatabase = async () => {
         name: 'CheeseCake',
         slug: 'cheesecakes',
         description: 'Rich, creamy baked cheesecakes topped with blueberry, biscoff, and berries.',
-        image: '/Cakes/38499c1ae99d95bfe134d660e4c5d6ea.jpg',
+        image: '/Cakes/DSC_3157.JPG',
         displayOrder: 3,
         isActive: true
       },

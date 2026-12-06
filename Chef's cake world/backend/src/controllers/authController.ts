@@ -110,7 +110,8 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         email: user.email,
         phone: user.phone,
         role: user.role,
-        branchId: user.branchId
+        branchId: user.branchId,
+        branchCode: user.branchCode
       }
     });
   } catch (error: any) {
@@ -137,7 +138,8 @@ export const getMe = async (req: AuthenticatedRequest, res: Response): Promise<v
       email: req.user.email,
       phone: req.user.phone,
       role: req.user.role,
-      branchId: req.user.branchId
+      branchId: req.user.branchId,
+      branchCode: req.user.branchCode
     }
   });
 };

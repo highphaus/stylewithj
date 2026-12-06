@@ -17,6 +17,8 @@ export interface IProductDocument extends Document {
   isBestSeller: boolean;
   isFeatured: boolean;
   isActive: boolean;
+  itemType: 'cake' | 'pastry' | 'sweet';
+  availableBranches: string[];
   averageRating: number;
   reviewCount: number;
   customizationOptions: {
@@ -47,6 +49,8 @@ const productSchema = new Schema<IProductDocument>(
     isBestSeller: { type: Boolean, default: false },
     isFeatured: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true },
+    itemType: { type: String, enum: ['cake', 'pastry', 'sweet'], default: 'cake' },
+    availableBranches: { type: [String], default: [] },
     averageRating: { type: Number, default: 4.8 },
     reviewCount: { type: Number, default: 0 },
     customizationOptions: {
