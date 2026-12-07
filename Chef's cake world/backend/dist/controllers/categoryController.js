@@ -4,7 +4,8 @@ exports.updateCategory = exports.createCategory = exports.getCategories = void 0
 const Category_js_1 = require("../models/Category.js");
 const getCategories = async (req, res) => {
     try {
-        const categories = await Category_js_1.Category.find({ isActive: true }).sort({ displayOrder: 1, name: 1 });
+        const categories = await Category_js_1.Category.find({ isActive: true }).select('-__v').sort({ displayOrder: 1, name: 1 }).lean();
+        res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');
         res.status(200).json({ success: true, categories });
     }
     catch (error) {

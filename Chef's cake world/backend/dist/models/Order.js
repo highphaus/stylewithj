@@ -127,4 +127,8 @@ const orderSchema = new mongoose_1.Schema({
     razorpayOrderId: { type: String, default: '' },
     razorpayPaymentId: { type: String, default: '' }
 }, { timestamps: true });
+orderSchema.index({ 'customer.userId': 1, createdAt: -1 });
+orderSchema.index({ 'branch.branchId': 1, createdAt: -1 });
+orderSchema.index({ orderStatus: 1, createdAt: -1 });
+orderSchema.index({ paymentStatus: 1, 'branch.branchId': 1 });
 exports.Order = mongoose_1.default.model('Order', orderSchema);

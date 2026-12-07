@@ -25,10 +25,10 @@ const seedDatabase = async () => {
                 businessName: "Chef's Cake World",
                 tagline: 'Crafting Moments of Pure Bliss & Sweetness',
                 email: 'contact@chefscakeworld.com',
-                phone: '+91 98200 12345',
-                whatsappNumber: '+91 98200 12345',
-                address: 'Shop 4, Hill Road, Bandra West, Mumbai, MH 400050',
-                gstNumber: '27AAAAA0000A1Z5',
+                phone: '+91 98470 12345',
+                whatsappNumber: '+91 98470 12345',
+                address: 'Near KSRTC Bus Stand, Main Road, Attingal, Kerala 695101',
+                gstNumber: '32AAAAA0000A1Z5',
                 fssaiNumber: '11521000000123',
                 socialLinks: {
                     instagram: 'https://instagram.com/chefscakeworld',
@@ -37,7 +37,7 @@ const seedDatabase = async () => {
                 },
                 announcementBar: {
                     enabled: true,
-                    text: '🎉 Special Celebration Offer: Get 10% OFF on all Birthday & Custom Designer Cakes! Use code: CHEF10',
+                    text: 'Special Celebration Offer: Get 10% OFF on all Birthday & Custom Designer Cakes! Use code: CHEF10',
                     link: '/cakes'
                 },
                 taxRatePercent: 5,
@@ -52,112 +52,210 @@ const seedDatabase = async () => {
             await User_js_1.User.create({
                 name: "Chef's Executive Director",
                 email: 'admin@chefscakeworld.com',
-                phone: '+91 98200 12345',
+                phone: '+91 98470 12345',
                 password: 'AdminPassword@123',
                 role: User_js_1.UserRole.SUPER_ADMIN,
                 isActive: true
             });
             console.log('[Seed] Super Admin user created: admin@chefscakeworld.com / AdminPassword@123');
         }
-        // 3. Branches
+        // 3. Total 7 Active Branches
         const branchesData = [
             {
-                branchCode: 'CCW-MUM-01',
-                name: "Chef's Cake World - Bandra West Flagship",
-                address: 'Shop 4, Hill Road, Bandra West',
-                city: 'Mumbai',
-                state: 'Maharashtra',
-                pincode: '400050',
-                phone: '+91 98200 12345',
-                email: 'bandra@chefscakeworld.com',
-                coordinates: { lat: 19.0596, lng: 72.8295 },
-                serviceablePincodes: ['400050', '400051', '400052', '400054', '400055'],
+                branchCode: 'CCW-KL-02',
+                name: "Chef's Cake World, Ambalathinkara",
+                address: 'Ambalathinkara, Kazhakootam',
+                city: 'Kazhakootam',
+                state: 'Kerala',
+                pincode: '695582',
+                phone: '+91 70252 17777',
+                email: 'ambalathinkara@chefscakeworld.com',
+                coordinates: { lat: 8.5721, lng: 76.8682 },
+                serviceablePincodes: ['695582', '695581', '695583', '695584', '695585', '695586'],
                 deliveryZones: [
-                    { pincode: '400050', deliveryFee: 49, estimatedDeliveryHours: 2, minOrderValue: 499 },
-                    { pincode: '400051', deliveryFee: 79, estimatedDeliveryHours: 3, minOrderValue: 499 },
-                    { pincode: '400052', deliveryFee: 79, estimatedDeliveryHours: 3, minOrderValue: 499 },
-                    { pincode: '400054', deliveryFee: 99, estimatedDeliveryHours: 3, minOrderValue: 499 },
-                    { pincode: '400055', deliveryFee: 99, estimatedDeliveryHours: 3, minOrderValue: 499 }
+                    { pincode: '695582', deliveryFee: 40, estimatedDeliveryHours: 2, minOrderValue: 399 }
                 ],
                 openingHours: '09:00 AM - 11:00 PM',
                 operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-                isActive: true,
-                deliverySlots: [
-                    { slotId: 'slot-1', label: '10:00 AM - 01:00 PM (Morning)', startTime: '10:00', endTime: '13:00', maxCapacity: 25, isActive: true },
-                    { slotId: 'slot-2', label: '02:00 PM - 05:00 PM (Afternoon)', startTime: '14:00', endTime: '17:00', maxCapacity: 30, isActive: true },
-                    { slotId: 'slot-3', label: '06:00 PM - 09:00 PM (Evening)', startTime: '18:00', endTime: '21:00', maxCapacity: 35, isActive: true },
-                    { slotId: 'slot-4', label: '11:00 PM - 12:00 AM (Midnight Special)', startTime: '23:00', endTime: '00:00', maxCapacity: 15, isActive: true }
-                ]
+                image: '/Branches/Ambalathinkara.webp',
+                isActive: true
             },
             {
-                branchCode: 'CCW-MUM-02',
-                name: "Chef's Cake World - Andheri Lokhandwala",
-                address: 'Shop 12, Main Market, Lokhandwala Complex, Andheri West',
-                city: 'Mumbai',
-                state: 'Maharashtra',
-                pincode: '400053',
-                phone: '+91 98200 54321',
-                email: 'andheri@chefscakeworld.com',
-                coordinates: { lat: 19.1307, lng: 72.8267 },
-                serviceablePincodes: ['400053', '400058', '400059', '400069', '400102'],
+                branchCode: 'CCW-KL-03',
+                name: "Chef's Cake World, Kumarapuram",
+                address: 'Kumarapuram, Medical College PO',
+                city: 'Thiruvananthapuram',
+                state: 'Kerala',
+                pincode: '695011',
+                phone: '+91 90722 22655',
+                email: 'kumarapuram@chefscakeworld.com',
+                coordinates: { lat: 8.5147, lng: 76.9284 },
+                serviceablePincodes: ['695011', '695033', '695037', '695024', '695035', '695001', '695004', '695014', '695030'],
                 deliveryZones: [
-                    { pincode: '400053', deliveryFee: 49, estimatedDeliveryHours: 2, minOrderValue: 499 },
-                    { pincode: '400058', deliveryFee: 69, estimatedDeliveryHours: 2, minOrderValue: 499 },
-                    { pincode: '400059', deliveryFee: 79, estimatedDeliveryHours: 3, minOrderValue: 499 },
-                    { pincode: '400069', deliveryFee: 89, estimatedDeliveryHours: 3, minOrderValue: 499 },
-                    { pincode: '400102', deliveryFee: 89, estimatedDeliveryHours: 3, minOrderValue: 499 }
+                    { pincode: '695011', deliveryFee: 40, estimatedDeliveryHours: 2, minOrderValue: 399 }
                 ],
-                openingHours: '09:00 AM - 11:30 PM',
+                openingHours: '09:00 AM - 10:30 PM',
                 operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-                isActive: true,
-                deliverySlots: [
-                    { slotId: 'slot-1', label: '10:00 AM - 01:00 PM (Morning)', startTime: '10:00', endTime: '13:00', maxCapacity: 25, isActive: true },
-                    { slotId: 'slot-2', label: '02:00 PM - 05:00 PM (Afternoon)', startTime: '14:00', endTime: '17:00', maxCapacity: 30, isActive: true },
-                    { slotId: 'slot-3', label: '06:00 PM - 09:00 PM (Evening)', startTime: '18:00', endTime: '21:00', maxCapacity: 35, isActive: true },
-                    { slotId: 'slot-4', label: '11:00 PM - 12:00 AM (Midnight Special)', startTime: '23:00', endTime: '00:00', maxCapacity: 15, isActive: true }
-                ]
+                image: '/Branches/Kumarapuram.jpg',
+                isActive: true
             },
             {
-                branchCode: 'CCW-MUM-03',
-                name: "Chef's Cake World - Powai Hiranandani",
-                address: 'Galleria Mall, Ground Floor, Central Ave, Hiranandani Gardens, Powai',
-                city: 'Mumbai',
-                state: 'Maharashtra',
-                pincode: '400076',
-                phone: '+91 98200 98765',
-                email: 'powai@chefscakeworld.com',
-                coordinates: { lat: 19.1197, lng: 72.9051 },
-                serviceablePincodes: ['400076', '400072', '400087', '400078', '400083'],
+                branchCode: 'CCW-KL-04',
+                name: "Chef's Cake World, Ulloor",
+                address: 'Ulloor Junction, Medical College Road',
+                city: 'Thiruvananthapuram',
+                state: 'Kerala',
+                pincode: '695011',
+                phone: '+91 80866 66207',
+                email: 'ulloor@chefscakeworld.com',
+                coordinates: { lat: 8.5303, lng: 76.9208 },
+                serviceablePincodes: ['695011', '695017', '695015', '695016', '695081', '695044', '695031', '695005'],
                 deliveryZones: [
-                    { pincode: '400076', deliveryFee: 49, estimatedDeliveryHours: 2, minOrderValue: 499 },
-                    { pincode: '400072', deliveryFee: 69, estimatedDeliveryHours: 2, minOrderValue: 499 },
-                    { pincode: '400087', deliveryFee: 79, estimatedDeliveryHours: 3, minOrderValue: 499 },
-                    { pincode: '400078', deliveryFee: 89, estimatedDeliveryHours: 3, minOrderValue: 499 },
-                    { pincode: '400083', deliveryFee: 89, estimatedDeliveryHours: 3, minOrderValue: 499 }
+                    { pincode: '695011', deliveryFee: 40, estimatedDeliveryHours: 2, minOrderValue: 399 }
+                ],
+                openingHours: '09:00 AM - 10:30 PM',
+                operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                image: '/Branches/Ulloor.webp',
+                isActive: true
+            },
+            {
+                branchCode: 'CCW-KL-05',
+                name: "Chef's Cake World, Vattappara",
+                address: 'Main Road, Vattappara',
+                city: 'Thiruvananthapuram',
+                state: 'Kerala',
+                pincode: '695028',
+                phone: '+91 97458 41777',
+                email: 'vattappara@chefscakeworld.com',
+                coordinates: { lat: 8.6015, lng: 76.9537 },
+                serviceablePincodes: ['695028', '695043', '695561', '695541', '695542', '695562'],
+                deliveryZones: [
+                    { pincode: '695028', deliveryFee: 40, estimatedDeliveryHours: 2, minOrderValue: 399 }
+                ],
+                openingHours: '09:00 AM - 10:30 PM',
+                operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                image: '/Branches/Vattapaara.webp',
+                isActive: true
+            },
+            {
+                branchCode: 'CCW-KL-06',
+                name: "Chef's Cake World, Vetturoad",
+                address: 'Vetturoad Junction, Kaniyapuram, Kazhakootam',
+                city: 'Kazhakootam',
+                state: 'Kerala',
+                pincode: '695301',
+                phone: '+91 89210 29932',
+                email: 'vetturoad@chefscakeworld.com',
+                coordinates: { lat: 8.583323, lng: 76.8626016 },
+                serviceablePincodes: ['695301', '695582', '695316', '695584', '695589', '695302'],
+                deliveryZones: [
+                    { pincode: '695301', deliveryFee: 40, estimatedDeliveryHours: 2, minOrderValue: 399 }
                 ],
                 openingHours: '09:00 AM - 11:00 PM',
                 operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-                isActive: true,
-                deliverySlots: [
-                    { slotId: 'slot-1', label: '10:00 AM - 01:00 PM (Morning)', startTime: '10:00', endTime: '13:00', maxCapacity: 20, isActive: true },
-                    { slotId: 'slot-2', label: '02:00 PM - 05:00 PM (Afternoon)', startTime: '14:00', endTime: '17:00', maxCapacity: 25, isActive: true },
-                    { slotId: 'slot-3', label: '06:00 PM - 09:00 PM (Evening)', startTime: '18:00', endTime: '21:00', maxCapacity: 30, isActive: true },
-                    { slotId: 'slot-4', label: '11:00 PM - 12:00 AM (Midnight Special)', startTime: '23:00', endTime: '00:00', maxCapacity: 10, isActive: true }
-                ]
+                image: '/Branches/Vettu%20road.webp',
+                imageZoomOut: true,
+                isActive: true
+            },
+            {
+                branchCode: 'CCW-KL-07',
+                name: "Chef's Cake World, Attingal",
+                address: 'Near KSRTC Bus Stand, Main Road, Attingal',
+                city: 'Attingal',
+                state: 'Kerala',
+                pincode: '695101',
+                phone: '+91 98479 60677',
+                email: 'attingal@chefscakeworld.com',
+                coordinates: { lat: 8.6965, lng: 76.8142 },
+                serviceablePincodes: ['695101', '695102', '695103', '695104', '695105', '695605', '695606', '695601', '695304', '695306', '695308', '695309'],
+                deliveryZones: [
+                    { pincode: '695101', deliveryFee: 49, estimatedDeliveryHours: 2, minOrderValue: 499 }
+                ],
+                openingHours: '09:00 AM - 10:30 PM',
+                operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                image: '/hero section/389b2411a02123d77893478f9f904dee.jpg',
+                isActive: true
+            },
+            {
+                branchCode: 'CCW-KL-09',
+                name: "Chef's Cake World, Keezhthonnakkal",
+                address: 'Keezhthonnakkal Junction, NH66, Mangalapuram',
+                city: 'Thiruvananthapuram',
+                state: 'Kerala',
+                pincode: '695317',
+                phone: '+91 89210 29932',
+                email: 'keezhthonnakkal@chefscakeworld.com',
+                coordinates: { lat: 8.6275, lng: 76.8542 },
+                serviceablePincodes: ['695317', '695316', '695302', '695313', '695305'],
+                deliveryZones: [
+                    { pincode: '695317', deliveryFee: 45, estimatedDeliveryHours: 2, minOrderValue: 399 }
+                ],
+                openingHours: '09:00 AM - 10:30 PM',
+                operatingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                image: '/Branches/Keezhthonnakkal.webp',
+                isActive: true
             }
         ];
+        await Branch_js_1.Branch.updateMany({ branchCode: { $in: ['CCW-KL-01', 'CCW-KL-08'] } }, { isActive: false });
         for (const b of branchesData) {
-            await Branch_js_1.Branch.findOneAndUpdate({ branchCode: b.branchCode }, b, { upsert: true, new: true });
+            const savedBranch = await Branch_js_1.Branch.findOneAndUpdate({ branchCode: b.branchCode }, b, { upsert: true, new: true });
+            const mgrEmail = b.email.toLowerCase();
+            const existingMgr = await User_js_1.User.findOne({ email: mgrEmail });
+            if (!existingMgr && savedBranch) {
+                const shortName = b.name.replace(/^Chef's Cake World,\s*/i, '').trim();
+                await User_js_1.User.create({
+                    name: `${shortName} Store Admin`,
+                    email: mgrEmail,
+                    phone: `+91 9000000${b.branchCode.slice(-2)}`.padEnd(13, '0'),
+                    password: 'Store@123',
+                    role: User_js_1.UserRole.BRANCH_MANAGER,
+                    branchId: savedBranch._id,
+                    branchCode: b.branchCode,
+                    isActive: true
+                });
+            }
         }
-        console.log('[Seed] Branches upserted');
+        console.log('[Seed] 7 Active Branches & Store Admins upserted');
         // 4. Categories
         const categoriesData = [
+            {
+                name: 'Fresh Cream Cake',
+                slug: 'fresh-cream-cakes',
+                description: 'Light, soft sponge cakes layered with fresh whipped dairy cream.',
+                image: '/hero section/389b2411a02123d77893478f9f904dee.jpg',
+                displayOrder: 1,
+                isActive: true
+            },
+            {
+                name: 'Fruit Cake',
+                slug: 'fruit-cakes',
+                description: 'Fresh seasonal fruit and berry cakes with smooth light cream.',
+                image: '/hero section/c3704644895e682030e64e6b28158764.jpg',
+                displayOrder: 2,
+                isActive: true
+            },
+            {
+                name: 'CheeseCake',
+                slug: 'cheesecakes',
+                description: 'Rich, creamy baked cheesecakes topped with blueberry, biscoff, and berries.',
+                image: '/Cakes/DSC_3157.JPG',
+                displayOrder: 3,
+                isActive: true
+            },
+            {
+                name: 'Premium Cake',
+                slug: 'premium-cakes',
+                description: 'Signature Belgian dark chocolate, hazelnut, and celebration cakes.',
+                image: '/hero section/e2d1f099b04a18a0449fd8992bf96653.jpg',
+                displayOrder: 4,
+                isActive: true
+            },
             {
                 name: 'Birthday Cakes',
                 slug: 'birthday-cakes',
                 description: 'Vibrant handcrafted celebration cakes designed to turn birthdays into cherished memories.',
                 image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=80&w=800&auto=format&fit=crop',
-                displayOrder: 1,
+                displayOrder: 5,
                 isActive: true
             },
             {
@@ -214,6 +312,22 @@ const seedDatabase = async () => {
                 description: '100% pure vegetarian, feather-light sponge cakes made with premium fresh dairy.',
                 image: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=800&auto=format&fit=crop',
                 displayOrder: 8,
+                isActive: true
+            },
+            {
+                name: 'Pastries',
+                slug: 'pastries',
+                description: 'Freshly made single pastry slices layered with chocolate and cream.',
+                image: '/Pastries/DSC_3185.JPG',
+                displayOrder: 9,
+                isActive: true
+            },
+            {
+                name: 'Sweets & Desserts',
+                slug: 'sweets-desserts',
+                description: 'Fusion Indian sweets, Parisian macarons, authentic Italian tiramisu, and rich walnut brownies.',
+                image: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?q=80&w=800&auto=format&fit=crop',
+                displayOrder: 10,
                 isActive: true
             }
         ];
@@ -402,6 +516,339 @@ const seedDatabase = async () => {
                 isActive: true,
                 averageRating: 4.85,
                 reviewCount: 88
+            },
+            // Pastries
+            {
+                name: 'Belgian Chocolate Truffle Pastry',
+                slug: 'signature-belgian-chocolate-truffle-pastry',
+                description: 'Moist dark chocolate sponge layered with smooth Belgian chocolate cream and rich cocoa glaze.',
+                category: categoryMap['pastries'] || categoryMap['chocolate-cakes'],
+                basePrice: 129,
+                images: [
+                    '/Pastries/DSC_3185.JPG'
+                ],
+                availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
+                availableFlavours: ['Belgian Dark Truffle', 'Dutch Milk Chocolate'],
+                egglessAvailable: true,
+                eggOptionAvailable: true,
+                ingredients: ['70% Belgian Dark Chocolate', 'Dutch Cocoa', 'Heavy Dairy Cream', 'Brown Cane Sugar'],
+                allergens: ['Dairy', 'Gluten'],
+                preparationTimeHours: 1,
+                isBestSeller: true,
+                isFeatured: true,
+                isActive: true,
+                averageRating: 4.95,
+                reviewCount: 182
+            },
+            {
+                name: 'Red Velvet Cream Cheese Pastry',
+                slug: 'red-velvet-cream-cheese-pastry',
+                description: 'Soft red velvet and vanilla sponge layered with fresh whipped cream cheese and marbled glaze.',
+                category: categoryMap['pastries'] || categoryMap['anniversary-cakes'],
+                basePrice: 139,
+                images: [
+                    '/Pastries/DSC_3183.JPG'
+                ],
+                availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
+                availableFlavours: ['Classic Cream Cheese', 'White Chocolate Cream'],
+                egglessAvailable: true,
+                eggOptionAvailable: true,
+                ingredients: ['Cream Cheese', 'Cocoa Butter', 'Fresh Buttermilk', 'Natural Vanilla'],
+                allergens: ['Dairy', 'Gluten'],
+                preparationTimeHours: 1,
+                isBestSeller: true,
+                isFeatured: true,
+                isActive: true,
+                averageRating: 4.89,
+                reviewCount: 145
+            },
+            {
+                name: 'White Forest Cherry Pastry',
+                slug: 'white-forest-cherry-pastry',
+                description: 'Light vanilla sponge layered with whipped dairy cream, white chocolate flakes, and a red cherry on top.',
+                category: categoryMap['pastries'] || categoryMap['birthday-cakes'],
+                basePrice: 119,
+                images: [
+                    '/Pastries/DSC_3168.JPG'
+                ],
+                availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
+                availableFlavours: ['Classic White Forest'],
+                egglessAvailable: true,
+                eggOptionAvailable: true,
+                ingredients: ['White Chocolate Flakes', 'Fresh Whipped Cream', 'Vanilla Sponge', 'Sweet Cherries'],
+                allergens: ['Dairy', 'Gluten'],
+                preparationTimeHours: 1,
+                isBestSeller: true,
+                isFeatured: true,
+                isActive: true,
+                averageRating: 4.92,
+                reviewCount: 96
+            },
+            {
+                name: 'Caramel Nut Crunch Pastry',
+                slug: 'caramel-almond-crunch-pastry',
+                description: 'Soft sponge layered with smooth butterscotch cream, golden caramel glaze, and roasted crushed nuts.',
+                category: categoryMap['pastries'] || categoryMap['designer-cakes'],
+                basePrice: 149,
+                images: [
+                    '/Pastries/DSC_3189.JPG'
+                ],
+                availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
+                availableFlavours: ['Caramel Nut Crunch'],
+                egglessAvailable: true,
+                eggOptionAvailable: false,
+                ingredients: ['Golden Caramel', 'Roasted Cashews & Almonds', 'Fresh Cream', 'Vanilla Sponge'],
+                allergens: ['Dairy', 'Gluten', 'Nuts'],
+                preparationTimeHours: 1,
+                isBestSeller: true,
+                isFeatured: false,
+                isActive: true,
+                averageRating: 4.96,
+                reviewCount: 110
+            },
+            {
+                name: 'German Black Forest Pastry',
+                slug: 'german-black-forest-gateau-pastry',
+                description: 'Classic chocolate sponge layered with fresh whipped cream, dark chocolate curls, and a juicy cherry.',
+                category: categoryMap['pastries'] || categoryMap['birthday-cakes'],
+                basePrice: 119,
+                images: [
+                    '/Pastries/DSC_3174.JPG'
+                ],
+                availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
+                availableFlavours: ['Classic Black Forest'],
+                egglessAvailable: true,
+                eggOptionAvailable: true,
+                ingredients: ['Dark Cherries', 'Dark Chocolate Curls', 'Fresh Heavy Cream', 'Cocoa Sponge'],
+                allergens: ['Dairy', 'Gluten'],
+                preparationTimeHours: 1,
+                isBestSeller: true,
+                isFeatured: false,
+                isActive: true,
+                averageRating: 4.86,
+                reviewCount: 88
+            },
+            {
+                name: 'Pistachio Chocolate Truffle Pastry',
+                slug: 'pistachio-chocolate-truffle-pastry',
+                description: 'Rich chocolate cake layers filled with milk chocolate cream and finished with roasted green pistachio bits.',
+                category: categoryMap['pastries'] || categoryMap['birthday-cakes'],
+                basePrice: 149,
+                images: [
+                    '/Pastries/DSC_3169.JPG'
+                ],
+                availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
+                availableFlavours: ['Pistachio Chocolate'],
+                egglessAvailable: true,
+                eggOptionAvailable: true,
+                ingredients: ['Roasted Pistachios', 'Belgian Cocoa', 'Milk Chocolate Cream', 'Chocolate Sponge'],
+                allergens: ['Dairy', 'Gluten', 'Nuts'],
+                preparationTimeHours: 1,
+                isBestSeller: false,
+                isFeatured: true,
+                isActive: true,
+                averageRating: 4.91,
+                reviewCount: 74
+            },
+            {
+                name: 'White Chocolate Marble Pastry',
+                slug: 'white-chocolate-marble-pastry',
+                description: 'Vanilla and chocolate sponge layers with creamy crunch filling and a smooth white chocolate marble glaze.',
+                category: categoryMap['pastries'] || categoryMap['birthday-cakes'],
+                basePrice: 139,
+                images: [
+                    '/Pastries/DSC_3172.JPG'
+                ],
+                availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
+                availableFlavours: ['White Chocolate Marble'],
+                egglessAvailable: true,
+                eggOptionAvailable: true,
+                ingredients: ['White Chocolate Glaze', 'Cocoa Sponge', 'Vanilla Cream', 'Choco Chips'],
+                allergens: ['Dairy', 'Gluten'],
+                preparationTimeHours: 1,
+                isBestSeller: false,
+                isFeatured: false,
+                isActive: true,
+                averageRating: 4.88,
+                reviewCount: 62
+            },
+            {
+                name: 'Toasted Coconut & Cocoa Pastry',
+                slug: 'toasted-coconut-cocoa-pastry',
+                description: 'Layered vanilla and dark cocoa sponge with creamy caramel frosting topped with golden toasted flakes.',
+                category: categoryMap['pastries'] || categoryMap['birthday-cakes'],
+                basePrice: 135,
+                images: [
+                    '/Pastries/DSC_3170.JPG'
+                ],
+                availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
+                availableFlavours: ['Caramel & Cocoa Cream'],
+                egglessAvailable: true,
+                eggOptionAvailable: true,
+                ingredients: ['Toasted Flakes', 'Cocoa Sponge', 'Fresh Dairy Cream', 'Light Caramel'],
+                allergens: ['Dairy', 'Gluten'],
+                preparationTimeHours: 1,
+                isBestSeller: false,
+                isFeatured: false,
+                isActive: true,
+                averageRating: 4.85,
+                reviewCount: 54
+            },
+            {
+                name: 'Rainbow Layered Cream Pastry',
+                slug: 'rainbow-layered-cream-pastry',
+                description: 'Vibrant multi-colored vanilla sponge layers filled with fresh dairy cream and finished with a soft pastel glaze.',
+                category: categoryMap['pastries'] || categoryMap['birthday-cakes'],
+                basePrice: 145,
+                images: [
+                    '/Pastries/DSC_3191.JPG'
+                ],
+                availableWeights: ['1 Slice', 'Box of 2', 'Box of 4'],
+                availableFlavours: ['Classic Vanilla Rainbow'],
+                egglessAvailable: true,
+                eggOptionAvailable: false,
+                ingredients: ['Fresh Vanilla Sponge', 'Whipped Dairy Cream', 'White Chocolate Glaze'],
+                allergens: ['Dairy', 'Gluten'],
+                preparationTimeHours: 1,
+                isBestSeller: true,
+                isFeatured: false,
+                isActive: true,
+                averageRating: 4.93,
+                reviewCount: 91
+            },
+            // Sweets & Desserts
+            {
+                name: 'Royal Gulab Jamun Fusion Dessert Cup',
+                slug: 'royal-gulab-jamun-fusion-dessert-cup',
+                description: 'Warm cardamom saffron sponge soaked in light floral syrup, layered with rabdi mousse and crowned with melt-in-mouth miniature Gulab Jamuns & pistachio slivers.',
+                category: categoryMap['sweets-desserts'] || categoryMap['birthday-cakes'],
+                basePrice: 139,
+                images: [
+                    'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=800&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1587314168485-3236d6710814?q=80&w=800&auto=format&fit=crop'
+                ],
+                availableWeights: ['1 Cup', 'Pack of 2', 'Pack of 4'],
+                availableFlavours: ['Saffron Rabdi Fusion'],
+                egglessAvailable: true,
+                eggOptionAvailable: false,
+                ingredients: ['Khoya Gulab Jamun', 'Pure Saffron Rabdi', 'Cardamom', 'Pistachio Flakes'],
+                allergens: ['Dairy', 'Nuts', 'Gluten'],
+                preparationTimeHours: 1,
+                isBestSeller: true,
+                isFeatured: true,
+                isActive: true,
+                averageRating: 4.97,
+                reviewCount: 138
+            },
+            {
+                name: 'Artisan French Macarons Gift Box',
+                slug: 'artisan-french-macarons-gift-box',
+                description: 'Delicate Parisian almond meringue shells filled with handcrafted ganaches: Pistachio, Belgian Dark Truffle, Salted Caramel, Raspberry, Vanilla, and Passion Fruit.',
+                category: categoryMap['sweets-desserts'] || categoryMap['designer-cakes'],
+                basePrice: 349,
+                images: [
+                    'https://images.unsplash.com/photo-1569864358642-9d1684040f43?q=80&w=800&auto=format&fit=crop'
+                ],
+                availableWeights: ['Box of 6', 'Box of 12'],
+                availableFlavours: ['Assorted Parisian Flavors'],
+                egglessAvailable: true,
+                eggOptionAvailable: false,
+                ingredients: ['California Almond Flour', 'Callebaut Couverture', 'Pure Fruit Purees', 'Powdered Cane Sugar'],
+                allergens: ['Dairy', 'Nuts'],
+                preparationTimeHours: 2,
+                isBestSeller: true,
+                isFeatured: true,
+                isActive: true,
+                averageRating: 4.94,
+                reviewCount: 160
+            },
+            {
+                name: 'Classic Italian Espresso Tiramisu Cup',
+                slug: 'classic-italian-espresso-tiramisu-cup',
+                description: 'Authentic Savoiardi ladyfingers steeped in dark roast Arabica espresso, enveloped in whipped mascarpone cream and dusted with French Valrhona cocoa.',
+                category: categoryMap['sweets-desserts'] || categoryMap['chocolate-cakes'],
+                basePrice: 169,
+                images: [
+                    'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=800&auto=format&fit=crop'
+                ],
+                availableWeights: ['1 Cup', 'Pack of 2', 'Pack of 4'],
+                availableFlavours: ['Espresso Mascarpone'],
+                egglessAvailable: true,
+                eggOptionAvailable: true,
+                ingredients: ['Italian Mascarpone', 'Arabica Espresso', 'Ladyfingers', 'Valrhona Cocoa'],
+                allergens: ['Dairy', 'Gluten'],
+                preparationTimeHours: 2,
+                isBestSeller: true,
+                isFeatured: true,
+                isActive: true,
+                averageRating: 4.91,
+                reviewCount: 124
+            },
+            {
+                name: 'Saffron Rasmalai Tres Leches Dessert',
+                slug: 'saffron-rasmalai-tres-leches-dessert',
+                description: 'Airy cardamom sponge drenched in saffron-infused three-milk rabdi, garnished with fresh tender Rasmalai discs and toasted almond flakes.',
+                category: categoryMap['sweets-desserts'] || categoryMap['birthday-cakes'],
+                basePrice: 159,
+                images: [
+                    'https://images.unsplash.com/photo-1587314168485-3236d6710814?q=80&w=800&auto=format&fit=crop'
+                ],
+                availableWeights: ['1 Cup', 'Pack of 2', 'Pack of 4'],
+                availableFlavours: ['Kesar Rasmalai Tres Leches'],
+                egglessAvailable: true,
+                eggOptionAvailable: false,
+                ingredients: ['Fresh Rasmalai', 'Kashmiri Saffron', 'Condensed Milk', 'Cardamom', 'Almonds'],
+                allergens: ['Dairy', 'Nuts', 'Gluten'],
+                preparationTimeHours: 2,
+                isBestSeller: true,
+                isFeatured: true,
+                isActive: true,
+                averageRating: 4.98,
+                reviewCount: 210
+            },
+            {
+                name: 'Belgian Chocolate Walnut Fudge Brownie',
+                slug: 'belgian-chocolate-walnut-fudge-brownie',
+                description: 'Decadently dense, fudgy artisan brownie baked with 70% Callebaut dark chocolate and loaded with roasted California walnuts.',
+                category: categoryMap['sweets-desserts'] || categoryMap['chocolate-cakes'],
+                basePrice: 119,
+                images: [
+                    'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800&auto=format&fit=crop'
+                ],
+                availableWeights: ['1 Piece', 'Box of 2', 'Box of 4', 'Box of 6'],
+                availableFlavours: ['Double Chocolate Walnut'],
+                egglessAvailable: true,
+                eggOptionAvailable: true,
+                ingredients: ['70% Belgian Couverture', 'California Walnuts', 'Cultured Dairy Butter', 'Cane Sugar'],
+                allergens: ['Dairy', 'Nuts', 'Gluten'],
+                preparationTimeHours: 1,
+                isBestSeller: false,
+                isFeatured: false,
+                isActive: true,
+                averageRating: 4.86,
+                reviewCount: 175
+            },
+            {
+                name: 'Motichoor Ladoo Rabdi Mousse Parfait',
+                slug: 'motichoor-ladoo-rabdi-mousse-parfait',
+                description: 'A celebratory Indian-Western fusion parfait with pure ghee motichoor crumble, velvety condensed milk rabdi mousse, and edible silver vark.',
+                category: categoryMap['sweets-desserts'] || categoryMap['birthday-cakes'],
+                basePrice: 139,
+                images: [
+                    'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop'
+                ],
+                availableWeights: ['1 Jar', 'Pack of 2', 'Pack of 4'],
+                availableFlavours: ['Pure Ghee Motichoor Rabdi'],
+                egglessAvailable: true,
+                eggOptionAvailable: false,
+                ingredients: ['Pure Ghee Motichoor', 'Malai Rabdi Mousse', 'Pistachios', 'Edible Silver Foil'],
+                allergens: ['Dairy', 'Nuts'],
+                preparationTimeHours: 1,
+                isBestSeller: false,
+                isFeatured: false,
+                isActive: true,
+                averageRating: 4.93,
+                reviewCount: 102
             }
         ];
         for (const p of productsData) {

@@ -37,11 +37,12 @@ exports.Review = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
 const reviewSchema = new mongoose_1.Schema({
     productId: { type: mongoose_1.Schema.Types.ObjectId, ref: 'Product', required: true, index: true },
-    userId: { type: mongoose_1.Schema.Types.ObjectId, ref: 'User', required: true },
-    userName: { type: String, required: true },
+    userId: { type: mongoose_1.Schema.Types.ObjectId, ref: 'User', default: null },
+    userName: { type: String, required: true, trim: true },
     rating: { type: Number, required: true, min: 1, max: 5 },
-    title: { type: String, required: true },
-    comment: { type: String, required: true },
+    title: { type: String, required: true, trim: true },
+    comment: { type: String, required: true, trim: true },
+    location: { type: String, trim: true, default: '' },
     isApproved: { type: Boolean, default: true },
     branchId: { type: mongoose_1.Schema.Types.ObjectId, ref: 'Branch', default: null }
 }, { timestamps: true });

@@ -7,6 +7,8 @@ const rbacMiddleware_js_1 = require("../middleware/rbacMiddleware.js");
 const User_js_1 = require("../models/User.js");
 const router = (0, express_1.Router)();
 router.get('/', productController_js_1.getProducts);
+router.get('/:slug/reviews', productController_js_1.getProductReviews);
+router.post('/:slug/reviews', authMiddleware_js_1.optionalAuthenticate, productController_js_1.createProductReview);
 router.get('/:slug', productController_js_1.getProductBySlug);
 router.post('/', authMiddleware_js_1.authenticate, (0, rbacMiddleware_js_1.authorizeRoles)(User_js_1.UserRole.SUPER_ADMIN, User_js_1.UserRole.ADMIN), productController_js_1.createProduct);
 router.put('/:id', authMiddleware_js_1.authenticate, (0, rbacMiddleware_js_1.authorizeRoles)(User_js_1.UserRole.SUPER_ADMIN, User_js_1.UserRole.ADMIN, User_js_1.UserRole.BRANCH_MANAGER), productController_js_1.updateProduct);

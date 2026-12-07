@@ -1,6 +1,10 @@
 "use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.applyCoupon = exports.removeCartItem = exports.updateCartItem = exports.addToCart = exports.getCart = exports.calculateVariantPrice = void 0;
+const mongoose_1 = __importDefault(require("mongoose"));
 const Cart_js_1 = require("../models/Cart.js");
 const Product_js_1 = require("../models/Product.js");
 const Coupon_js_1 = require("../models/Coupon.js");
@@ -71,12 +75,19 @@ const addToCart = async (req, res) => {
             res.status(400).json({ success: false, message: 'Missing user identification or guest session ID.' });
             return;
         }
-        const { productId, selectedWeight = '0.5 kg', selectedFlavour = 'Belgian Chocolate Truffle', isEggless = true, customMessage = '', candlesCount = 0, accessories = [], quantity = 1 } = req.body;
-        const product = await Product_js_1.Product.findById(productId);
+        const { productId, productSlug, selectedWeight = '0.5 kg', selectedFlavour = 'Belgian Chocolate Truffle', isEggless = true, customMessage = '', candlesCount = 0, accessories = [], quantity = 1 } = req.body;
+        let product = null;
+        if (productId && mongoose_1.default.Types.ObjectId.isValid(productId)) {
+            product = await Product_js_1.Product.findById(productId);
+        }
+        if (!product && productSlug) {
+            product = await Product_js_1.Product.findOne({ slug: productSlug });
+        }
         if (!product || !product.isActive) {
             res.status(404).json({ success: false, message: 'Selected cake is no longer available.' });
             return;
         }
+        const resolvedProductId = product._id.toString();
         // Secure price calculation from DB
         const calculatedUnitPrice = (0, exports.calculateVariantPrice)(product.basePrice, selectedWeight);
         const parsedQty = Math.max(1, Number(quantity));
@@ -89,7 +100,7 @@ const addToCart = async (req, res) => {
             });
         }
         // Check if duplicate item variation exists
-        const existingIndex = cart.items.findIndex((item) => item.productId.toString() === productId &&
+        const existingIndex = cart.items.findIndex((item) => item.productId.toString() === resolvedProductId &&
             item.selectedWeight === selectedWeight &&
             item.selectedFlavour === selectedFlavour &&
             item.isEggless === isEggless &&

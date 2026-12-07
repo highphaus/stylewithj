@@ -6,7 +6,12 @@ import { resolveBranchByPincode } from '../services/branchLocator.js';
 export const getBranches = async (req: Request, res: Response): Promise<void> => {
   try {
     const filter = req.query.includeInactive === 'true' ? {} : { isActive: true };
-    const branches = await Branch.find(filter).sort({ branchCode: 1 });
+    const branches = await Branch.find(filter).select('-__v').sort({ branchCode: 1 }).lean();
+    if (req.query.includeInactive !== 'true') {
+      res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');
+    } else {
+      res.set('Cache-Control', 'private, no-store');
+    }
     res.status(200).json({ success: true, branches });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error fetching branches' });

@@ -15,6 +15,17 @@ const startServer = async () => {
         console.log(`[Chef's Cake World] Enterprise Backend Server running on port ${PORT}`);
         console.log(`[API Docs] Health endpoint available at http://localhost:${PORT}/api/health`);
     });
+    server.on('error', (error) => {
+        if (error.code === 'EADDRINUSE') {
+            console.error(`[Server Error] Port ${PORT} is already in use by another running process.`);
+            console.error(`Please terminate the process on port ${PORT} or configure a different PORT in backend/.env.`);
+            process.exit(1);
+        }
+        else {
+            console.error('[Server Error]:', error);
+            process.exit(1);
+        }
+    });
     const shutdown = () => {
         console.log('Shutting down gracefully...');
         server.close(() => {

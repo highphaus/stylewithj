@@ -166,5 +166,10 @@ const orderSchema = new Schema<IOrderDocument>(
   { timestamps: true }
 );
 
+orderSchema.index({ 'customer.userId': 1, createdAt: -1 });
+orderSchema.index({ 'branch.branchId': 1, createdAt: -1 });
+orderSchema.index({ orderStatus: 1, createdAt: -1 });
+orderSchema.index({ paymentStatus: 1, 'branch.branchId': 1 });
+
 export const Order = mongoose.model<IOrderDocument>('Order', orderSchema);
 

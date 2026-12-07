@@ -37,11 +37,15 @@ exports.BranchInventory = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
 const branchInventorySchema = new mongoose_1.Schema({
     branchId: { type: mongoose_1.Schema.Types.ObjectId, ref: 'Branch', required: true },
-    productId: { type: mongoose_1.Schema.Types.ObjectId, ref: 'Product', required: true },
+    branchCode: { type: String, required: true, uppercase: true, trim: true, index: true },
+    productKey: { type: String, required: true, trim: true },
+    productId: { type: mongoose_1.Schema.Types.ObjectId, ref: 'Product', default: null },
     isAvailable: { type: Boolean, default: true },
-    dailyCapacity: { type: Number, default: 50 },
+    stockCount: { type: Number, default: 25, min: 0 },
+    dailyCapacity: { type: Number, default: 50, min: 0 },
+    branchPrice: { type: Number, default: null },
     currentBookings: { type: Number, default: 0 },
     lastUpdated: { type: Date, default: Date.now }
 }, { timestamps: true });
-branchInventorySchema.index({ branchId: 1, productId: 1 }, { unique: true });
+branchInventorySchema.index({ branchId: 1, productKey: 1 }, { unique: true });
 exports.BranchInventory = mongoose_1.default.model('BranchInventory', branchInventorySchema);

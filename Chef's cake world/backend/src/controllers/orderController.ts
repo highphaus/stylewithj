@@ -66,12 +66,18 @@ export const createOrder = async (req: AuthenticatedRequest, res: Response): Pro
       return;
     }
 
-    // Backend-verified recalculation of every cake item
+    // Backend-verified batch lookup & recalculation of every cake item (avoids N+1 queries)
+    const productIds = Array.from(new Set(items.map((i: any) => String(i.productId))));
+    const foundProducts = await Product.find({ _id: { $in: productIds }, isActive: true })
+      .select('name slug basePrice images isActive')
+      .lean();
+    const productMap = new Map(foundProducts.map((p) => [p._id.toString(), p]));
+
     let calculatedSubtotal = 0;
     const validatedItems: any[] = [];
 
     for (const item of items) {
-      const product = await Product.findById(item.productId);
+      const product = productMap.get(String(item.productId));
       if (!product || !product.isActive) {
         res.status(400).json({ success: false, message: `Product "${item.productName || 'cake'}" is unavailable.` });
         return;
@@ -221,7 +227,11 @@ export const getMyOrders = async (req: AuthenticatedRequest, res: Response): Pro
       return;
     }
 
-    const orders = await Order.find({ 'customer.userId': req.user._id }).sort({ createdAt: -1 });
+    const orders = await Order.find({ 'customer.userId': req.user._id })
+      .sort({ createdAt: -1 })
+      .limit(50)
+      .lean();
+    res.set('Cache-Control', 'private, no-store');
     res.status(200).json({ success: true, orders });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error fetching orders' });
@@ -233,13 +243,14 @@ export const getOrderById = async (req: Request, res: Response): Promise<void> =
     const { id } = req.params;
     const order = await Order.findOne({
       $or: [{ _id: id.match(/^[0-9a-fA-F]{24}$/) ? id : null }, { orderNumber: id }]
-    });
+    }).lean();
 
     if (!order) {
       res.status(404).json({ success: false, message: 'Order not found.' });
       return;
     }
 
+    res.set('Cache-Control', 'private, no-store');
     res.status(200).json({ success: true, order });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error retrieving order' });
@@ -284,8 +295,8 @@ export const getBranchOrders = async (req: Request, res: Response): Promise<void
   try {
     const branchKey = String(req.params.branchCode || '').trim();
     const branchDoc = branchKey.match(/^[0-9a-fA-F]{24}$/)
-      ? await Branch.findById(branchKey)
-      : await Branch.findOne({ branchCode: branchKey.toUpperCase() });
+      ? await Branch.findById(branchKey).select('_id name').lean()
+      : await Branch.findOne({ branchCode: branchKey.toUpperCase() }).select('_id name').lean();
 
     const shortToken = branchDoc
       ? branchDoc.name.replace(/^Chef's Cake World[\s,\-]+/i, '').trim()
@@ -298,8 +309,10 @@ export const getBranchOrders = async (req: Request, res: Response): Promise<void
       ]
     })
       .sort({ createdAt: -1 })
-      .limit(100);
+      .limit(100)
+      .lean();
 
+    res.set('Cache-Control', 'private, no-store');
     res.status(200).json({ success: true, orders });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error fetching branch orders' });

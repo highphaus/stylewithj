@@ -60,6 +60,7 @@ const userSchema = new mongoose_1.Schema({
         index: true
     },
     branchId: { type: mongoose_1.Schema.Types.ObjectId, ref: 'Branch', default: null },
+    branchCode: { type: String, uppercase: true, trim: true, default: null },
     isActive: { type: Boolean, default: true }
 }, { timestamps: true });
 userSchema.pre('save', async function (next) {

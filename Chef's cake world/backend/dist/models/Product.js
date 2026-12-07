@@ -52,6 +52,8 @@ const productSchema = new mongoose_1.Schema({
     isBestSeller: { type: Boolean, default: false },
     isFeatured: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true },
+    itemType: { type: String, enum: ['cake', 'pastry', 'sweet'], default: 'cake' },
+    availableBranches: { type: [String], default: [] },
     averageRating: { type: Number, default: 4.8 },
     reviewCount: { type: Number, default: 0 },
     customizationOptions: {
@@ -62,4 +64,9 @@ const productSchema = new mongoose_1.Schema({
     }
 }, { timestamps: true });
 productSchema.index({ name: 'text', description: 'text' });
+productSchema.index({ isActive: 1, createdAt: -1 });
+productSchema.index({ isActive: 1, category: 1, basePrice: 1 });
+productSchema.index({ isActive: 1, averageRating: -1, reviewCount: -1 });
+productSchema.index({ isActive: 1, isBestSeller: 1 });
+productSchema.index({ availableBranches: 1 });
 exports.Product = mongoose_1.default.model('Product', productSchema);

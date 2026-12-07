@@ -48,7 +48,7 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
     }
 
     if (category) {
-      const catDoc = await Category.findOne({ slug: category });
+      const catDoc = await Category.findOne({ slug: category }).select('_id').lean();
       if (catDoc) {
         filter.category = catDoc._id;
       }
@@ -99,12 +99,20 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
 
     const [products, totalCount] = await Promise.all([
       Product.find(filter)
+        .select('-__v')
         .populate('category', 'name slug')
         .sort(sortOptions)
         .skip(skip)
-        .limit(limitNum),
+        .limit(limitNum)
+        .lean(),
       Product.countDocuments(filter)
     ]);
+
+    if (includeInactive !== 'true') {
+      res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+    } else {
+      res.set('Cache-Control', 'private, no-store');
+    }
 
     res.status(200).json({
       success: true,
@@ -124,10 +132,10 @@ export const getProducts = async (req: Request, res: Response): Promise<void> =>
 export const getProductBySlug = async (req: Request, res: Response): Promise<void> => {
   try {
     const { slug } = req.params;
-    let product = await Product.findOne({ slug, isActive: true }).populate('category', 'name slug');
+    let product = await Product.findOne({ slug, isActive: true }).select('-__v').populate('category', 'name slug').lean();
 
     if (!product && slug.match(/^[0-9a-fA-F]{24}$/)) {
-      product = await Product.findOne({ _id: slug, isActive: true }).populate('category', 'name slug');
+      product = await Product.findOne({ _id: slug, isActive: true }).select('-__v').populate('category', 'name slug').lean();
     }
 
     if (!product) {
@@ -140,8 +148,12 @@ export const getProductBySlug = async (req: Request, res: Response): Promise<voi
       category: product.category,
       _id: { $ne: product._id },
       isActive: true
-    }).limit(4);
+    })
+      .select('name slug basePrice images availableWeights averageRating reviewCount egglessAvailable itemType')
+      .limit(4)
+      .lean();
 
+    res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
     res.status(200).json({
       success: true,
       product,
@@ -183,8 +195,8 @@ export const createProduct = async (req: Request, res: Response): Promise<void> 
     }
 
     const product = await Product.create(body);
-    const populated = await Product.findById(product._id).populate('category', 'name slug');
-    res.status(201).json({ success: true, message: 'Product created successfully', product: populated || product });
+    await product.populate('category', 'name slug');
+    res.status(201).json({ success: true, message: 'Product created successfully', product });
   } catch (error: any) {
     res.status(400).json({ success: false, message: error.message || 'Error creating product' });
   }

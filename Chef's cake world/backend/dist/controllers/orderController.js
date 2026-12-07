@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.updateOrderStatus = exports.getOrderById = exports.getMyOrders = exports.createOrder = void 0;
+exports.getBranchOrders = exports.updateOrderStatus = exports.getOrderById = exports.getMyOrders = exports.createOrder = void 0;
 const Order_js_1 = require("../models/Order.js");
 const Branch_js_1 = require("../models/Branch.js");
 const Product_js_1 = require("../models/Product.js");
@@ -47,11 +47,16 @@ const createOrder = async (req, res) => {
             res.status(400).json({ success: false, message: 'Selected branch is currently unavailable.' });
             return;
         }
-        // Backend-verified recalculation of every cake item
+        // Backend-verified batch lookup & recalculation of every cake item (avoids N+1 queries)
+        const productIds = Array.from(new Set(items.map((i) => String(i.productId))));
+        const foundProducts = await Product_js_1.Product.find({ _id: { $in: productIds }, isActive: true })
+            .select('name slug basePrice images isActive')
+            .lean();
+        const productMap = new Map(foundProducts.map((p) => [p._id.toString(), p]));
         let calculatedSubtotal = 0;
         const validatedItems = [];
         for (const item of items) {
-            const product = await Product_js_1.Product.findById(item.productId);
+            const product = productMap.get(String(item.productId));
             if (!product || !product.isActive) {
                 res.status(400).json({ success: false, message: `Product "${item.productName || 'cake'}" is unavailable.` });
                 return;
@@ -192,7 +197,11 @@ const getMyOrders = async (req, res) => {
             res.status(401).json({ success: false, message: 'Authentication required' });
             return;
         }
-        const orders = await Order_js_1.Order.find({ 'customer.userId': req.user._id }).sort({ createdAt: -1 });
+        const orders = await Order_js_1.Order.find({ 'customer.userId': req.user._id })
+            .sort({ createdAt: -1 })
+            .limit(50)
+            .lean();
+        res.set('Cache-Control', 'private, no-store');
         res.status(200).json({ success: true, orders });
     }
     catch (error) {
@@ -205,11 +214,12 @@ const getOrderById = async (req, res) => {
         const { id } = req.params;
         const order = await Order_js_1.Order.findOne({
             $or: [{ _id: id.match(/^[0-9a-fA-F]{24}$/) ? id : null }, { orderNumber: id }]
-        });
+        }).lean();
         if (!order) {
             res.status(404).json({ success: false, message: 'Order not found.' });
             return;
         }
+        res.set('Cache-Control', 'private, no-store');
         res.status(200).json({ success: true, order });
     }
     catch (error) {
@@ -247,3 +257,29 @@ const updateOrderStatus = async (req, res) => {
     }
 };
 exports.updateOrderStatus = updateOrderStatus;
+const getBranchOrders = async (req, res) => {
+    try {
+        const branchKey = String(req.params.branchCode || '').trim();
+        const branchDoc = branchKey.match(/^[0-9a-fA-F]{24}$/)
+            ? await Branch_js_1.Branch.findById(branchKey).select('_id name').lean()
+            : await Branch_js_1.Branch.findOne({ branchCode: branchKey.toUpperCase() }).select('_id name').lean();
+        const shortToken = branchDoc
+            ? branchDoc.name.replace(/^Chef's Cake World[\s,\-]+/i, '').trim()
+            : branchKey;
+        const orders = await Order_js_1.Order.find({
+            $or: [
+                ...(branchDoc ? [{ 'branch.branchId': branchDoc._id }] : []),
+                { 'branch.branchName': { $regex: shortToken, $options: 'i' } }
+            ]
+        })
+            .sort({ createdAt: -1 })
+            .limit(100)
+            .lean();
+        res.set('Cache-Control', 'private, no-store');
+        res.status(200).json({ success: true, orders });
+    }
+    catch (error) {
+        res.status(500).json({ success: false, message: error.message || 'Error fetching branch orders' });
+    }
+};
+exports.getBranchOrders = getBranchOrders;

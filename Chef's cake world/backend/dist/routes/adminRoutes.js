@@ -13,4 +13,8 @@ router.get('/customers', adminController_js_1.getCustomers);
 router.get('/settings', adminController_js_1.getStoreSettings);
 router.put('/settings', (0, rbacMiddleware_js_1.authorizeRoles)(User_js_1.UserRole.SUPER_ADMIN, User_js_1.UserRole.ADMIN), adminController_js_1.updateStoreSettings);
 router.get('/audit-logs', (0, rbacMiddleware_js_1.authorizeRoles)(User_js_1.UserRole.SUPER_ADMIN), adminController_js_1.getAuditLogs);
+router.get('/store-admins', (0, rbacMiddleware_js_1.authorizeRoles)(User_js_1.UserRole.SUPER_ADMIN, User_js_1.UserRole.ADMIN), adminController_js_1.getStoreAdmins);
+router.post('/store-admins', (0, rbacMiddleware_js_1.authorizeRoles)(User_js_1.UserRole.SUPER_ADMIN, User_js_1.UserRole.ADMIN), adminController_js_1.createStoreAdmin);
+router.put('/store-admins/:id', (0, rbacMiddleware_js_1.authorizeRoles)(User_js_1.UserRole.SUPER_ADMIN, User_js_1.UserRole.ADMIN), adminController_js_1.updateStoreAdmin);
+router.delete('/store-admins/:id', (0, rbacMiddleware_js_1.authorizeRoles)(User_js_1.UserRole.SUPER_ADMIN, User_js_1.UserRole.ADMIN), adminController_js_1.deleteStoreAdmin);
 exports.default = router;

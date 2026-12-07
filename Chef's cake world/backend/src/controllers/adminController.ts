@@ -13,54 +13,55 @@ export const getDashboardOverview = async (req: AuthenticatedRequest, res: Respo
     today.setHours(0, 0, 0, 0);
 
     const [
-      totalOrders,
+      statusSummary,
       todayOrders,
-      pendingOrders,
-      confirmedOrders,
-      preparingOrders,
-      deliveredOrders,
-      cancelledOrders,
-      allOrders,
+      revenueByBranch,
       totalProducts,
       totalCustomers,
-      branches
+      branches,
+      recentOrders,
+      bestSellers
     ] = await Promise.all([
-      Order.countDocuments(),
+      Order.aggregate([{ $group: { _id: '$orderStatus', count: { $sum: 1 } } }]),
       Order.countDocuments({ createdAt: { $gte: today } }),
-      Order.countDocuments({ orderStatus: OrderStatus.PENDING }),
-      Order.countDocuments({ orderStatus: OrderStatus.CONFIRMED }),
-      Order.countDocuments({ orderStatus: OrderStatus.PREPARING }),
-      Order.countDocuments({ orderStatus: OrderStatus.DELIVERED }),
-      Order.countDocuments({ orderStatus: OrderStatus.CANCELLED }),
-      Order.find({ paymentStatus: PaymentStatus.PAID }).select('totalAmount branch createdAt'),
+      Order.aggregate([
+        { $match: { paymentStatus: PaymentStatus.PAID } },
+        { $group: { _id: '$branch.branchId', revenue: { $sum: '$totalAmount' }, orderCount: { $sum: 1 } } }
+      ]),
       Product.countDocuments({ isActive: true }),
       User.countDocuments({ role: UserRole.CUSTOMER }),
-      Branch.find({ isActive: true }).select('name branchCode city')
+      Branch.find({ isActive: true }).select('name branchCode city').lean(),
+      Order.find().select('-timeline -__v').sort({ createdAt: -1 }).limit(10).lean(),
+      Product.find({ isActive: true }).select('name slug basePrice images averageRating reviewCount').sort({ averageRating: -1, reviewCount: -1 }).limit(5).lean()
     ]);
 
-    // Total revenue
-    const totalRevenue = allOrders.reduce((acc, order) => acc + (order.totalAmount || 0), 0);
-
-    // Branch-wise revenue breakdown
-    const branchRevenueMap: Record<string, { name: string; revenue: number; orderCount: number }> = {};
-    for (const b of branches) {
-      branchRevenueMap[b._id.toString()] = { name: b.name, revenue: 0, orderCount: 0 };
+    const statusCounts: Record<string, number> = {};
+    let totalOrders = 0;
+    for (const row of statusSummary) {
+      statusCounts[row._id] = row.count;
+      totalOrders += row.count;
     }
 
-    for (const ord of allOrders) {
-      const bId = ord.branch?.branchId?.toString();
-      if (bId && branchRevenueMap[bId]) {
-        branchRevenueMap[bId].revenue += ord.totalAmount;
-        branchRevenueMap[bId].orderCount += 1;
-      }
-    }
+    const pendingOrders = statusCounts[OrderStatus.PENDING] || 0;
+    const confirmedOrders = statusCounts[OrderStatus.CONFIRMED] || 0;
+    const preparingOrders = statusCounts[OrderStatus.PREPARING] || 0;
+    const deliveredOrders = statusCounts[OrderStatus.DELIVERED] || 0;
+    const cancelledOrders = statusCounts[OrderStatus.CANCELLED] || 0;
 
-    // Recent 10 orders
-    const recentOrders = await Order.find().sort({ createdAt: -1 }).limit(10);
+    const revenueMap = new Map(revenueByBranch.map((r) => [String(r._id), r]));
+    let totalRevenue = 0;
+    const branchPerformance = branches.map((b) => {
+      const stats = revenueMap.get(b._id.toString());
+      const rev = stats?.revenue || 0;
+      totalRevenue += rev;
+      return {
+        name: b.name,
+        revenue: rev,
+        orderCount: stats?.orderCount || 0
+      };
+    });
 
-    // Top selling products
-    const bestSellers = await Product.find({ isActive: true }).sort({ averageRating: -1, reviewCount: -1 }).limit(5);
-
+    res.set('Cache-Control', 'private, no-store');
     res.status(200).json({
       success: true,
       stats: {
@@ -75,7 +76,7 @@ export const getDashboardOverview = async (req: AuthenticatedRequest, res: Respo
         totalProducts,
         totalCustomers
       },
-      branchPerformance: Object.values(branchRevenueMap),
+      branchPerformance,
       recentOrders,
       bestSellers
     });
@@ -86,7 +87,12 @@ export const getDashboardOverview = async (req: AuthenticatedRequest, res: Respo
 
 export const getCustomers = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
   try {
-    const customers = await User.find({ role: UserRole.CUSTOMER }).select('-password').sort({ createdAt: -1 });
+    const limit = Math.min(200, Math.max(1, Number(req.query.limit) || 100));
+    const customers = await User.find({ role: UserRole.CUSTOMER })
+      .select('-password -__v')
+      .sort({ createdAt: -1 })
+      .limit(limit)
+      .lean();
     res.status(200).json({ success: true, customers });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message || 'Error fetching customers' });

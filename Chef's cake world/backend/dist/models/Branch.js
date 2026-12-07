@@ -58,6 +58,9 @@ const branchSchema = new mongoose_1.Schema({
         }
     ],
     openingHours: { type: String, default: '09:00 AM - 11:00 PM' },
+    landmark: { type: String, default: '' },
+    image: { type: String, default: '/story/ccstory23.jpg' },
+    imageZoomOut: { type: Boolean, default: false },
     operatingDays: { type: [String], default: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] },
     branchManager: { type: mongoose_1.Schema.Types.ObjectId, ref: 'User', default: null },
     deliverySlots: [

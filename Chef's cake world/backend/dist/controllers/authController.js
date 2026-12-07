@@ -98,7 +98,8 @@ const login = async (req, res) => {
                 email: user.email,
                 phone: user.phone,
                 role: user.role,
-                branchId: user.branchId
+                branchId: user.branchId,
+                branchCode: user.branchCode
             }
         });
     }
@@ -125,7 +126,8 @@ const getMe = async (req, res) => {
             email: req.user.email,
             phone: req.user.phone,
             role: req.user.role,
-            branchId: req.user.branchId
+            branchId: req.user.branchId,
+            branchCode: req.user.branchCode
         }
     });
 };
