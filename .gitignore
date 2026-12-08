@@ -43,6 +43,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# git backup
+# git backup & local production snapshots
 .git_backup
 .git_backup/
+backups_local/
+*.bak
+*.backup
