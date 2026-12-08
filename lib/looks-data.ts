@@ -15,6 +15,168 @@ export interface Look {
   images?: string[];
 }
 
+export const contemporaryCategoryEdits: Look[] = [
+  {
+    id: 'contemporary-everyday',
+    num: '01',
+    title: 'The Everyday Edit',
+    category: 'CONTEMPORARY DRESSING',
+    tag: 'WESTERN',
+    concept: 'Smart Casual & Office',
+    fabric: 'Crisp Cotton, Tailored Crepe & Fine Denim',
+    story: 'Jeans, shirts, tailored trousers, blazers, smart casual and office wear.',
+    occasion: 'Office Wear, Smart Casual & Everyday Dressing',
+    image: '/images/Our Service/Wardrobe.jpg',
+    images: [
+      '/images/Our Service/Wardrobe.jpg',
+      '/images/Our Service/Workwear & Professional Styling.jpg',
+      '/images/Our Service/personal stylist.jpg',
+    ],
+  },
+  {
+    id: 'contemporary-dress',
+    num: '02',
+    title: 'The Dress Edit',
+    category: 'CONTEMPORARY DRESSING',
+    tag: 'WESTERN',
+    concept: 'Silhouettes & Forms',
+    fabric: 'Bias-Cut Silk, Structured Poplin & Linen',
+    story: 'Midi dresses, shirt dresses, halter dresses and structured dresses.',
+    occasion: 'Day-to-Evening Dressing & Brunch',
+    image: '/images/includes/B4A2A5F7-FFA5-4B7A-9B0F-5EA8653D623E.JPG.jpeg',
+    images: [
+      '/images/includes/B4A2A5F7-FFA5-4B7A-9B0F-5EA8653D623E.JPG.jpeg',
+      '/images/includes/IMG_3112.JPG.jpeg',
+      '/images/includes/IMG_0263.JPG.jpeg',
+    ],
+  },
+  {
+    id: 'contemporary-statement',
+    num: '03',
+    title: 'The Statement Edit',
+    category: 'CONTEMPORARY DRESSING',
+    tag: 'EVENING',
+    concept: 'Bold Architecture',
+    fabric: 'Sculpted Jersey, Structured Silk & Print Drapes',
+    story: 'Asymmetric cuts, bold silhouettes and distinctive pieces.',
+    occasion: 'Editorial Moments, Cocktail Parties & Gallery Openings',
+    image: '/images/includes/IMG_0271.JPG.jpeg',
+    images: [
+      '/images/includes/IMG_0271.JPG.jpeg',
+      '/images/includes/IMG_8861.JPG.jpeg',
+      '/images/includes/IMG_8709.JPG.jpeg',
+    ],
+  },
+];
+
+export const resortDestinationEdits: Look[] = [
+  {
+    id: 'resort-edit',
+    num: '01',
+    title: 'The Resort Edit',
+    category: 'RESORT & DESTINATION WEAR',
+    tag: 'RESORT',
+    concept: 'Relaxed Resort Stays',
+    fabric: 'Linen, Spun Cotton & Breezy Weaves',
+    story: 'Linen dresses, relaxed co-ords, breezy shirts, kaftans and elegant daywear for resort stays.',
+    occasion: 'Resort Stays, Poolside Brunches & Day Escapes',
+    image: '/images/includes/IMG_8236.JPG.jpeg',
+    images: [
+      '/images/includes/IMG_8236.JPG.jpeg',
+      '/images/includes/IMG_8271.JPG.jpeg',
+      '/images/includes/IMG_0263.JPG.jpeg',
+    ],
+  },
+  {
+    id: 'coastal-edit',
+    num: '02',
+    title: 'The Coastal Edit',
+    category: 'RESORT & DESTINATION WEAR',
+    tag: 'RESORT',
+    concept: 'Seaside Flow',
+    fabric: 'Charmeuse Silk, Sheer Linen & Lightweight Drapes',
+    story: 'Beach dresses, swim cover-ups, flowy silhouettes, lightweight fabrics and effortless seaside looks.',
+    occasion: 'Beachfront Walks, Coastal Getaways & Tropical Holidays',
+    image: '/images/includes/IMG_3112.JPG.jpeg',
+    images: [
+      '/images/includes/IMG_3112.JPG.jpeg',
+      '/images/Our Service/travel & resort styling.jpg',
+      '/images/includes/IMG_3119.JPG.jpeg',
+    ],
+  },
+  {
+    id: 'destination-evening-edit',
+    num: '03',
+    title: 'The Destination Evening Edit',
+    category: 'RESORT & DESTINATION WEAR',
+    tag: 'RESORT',
+    concept: 'Holiday After-Hours',
+    fabric: 'Fluid Matte Jersey, Structured Crepe & Silk',
+    story: 'Elegant maxi dresses, statement outfits, dinner looks and sophisticated eveningwear for holiday occasions.',
+    occasion: 'Destination Dinners, Sunset Soirées & Holiday Celebrations',
+    image: '/images/includes/IMG_8857.JPG.jpeg',
+    images: [
+      '/images/includes/IMG_8857.JPG.jpeg',
+      '/images/includes/IMG_8777.JPG.jpeg',
+      '/images/includes/IMG_8861.JPG.jpeg',
+    ],
+  },
+];
+
+export const bridalFestiveEdits: Look[] = [
+  {
+    id: 'bridal-bridesmaids-edit',
+    num: '01',
+    title: 'Bridal & Bridesmaids Edit',
+    category: 'BRIDAL, FESTIVE & BEYOND',
+    tag: 'BRIDAL',
+    concept: 'Bridal & Trousseau',
+    fabric: 'Kanjeevaram Silk, Bridal Zari & Embroidered Organza',
+    story: 'Bridal lehengas, wedding sarees, bridesmaid outfits, engagement looks and trousseau styling.',
+    occasion: 'Weddings, Engagements, Bridesmaids & Bridal Trousseau',
+    image: '/images/includes/CIT09345.jpg',
+    images: [
+      '/images/includes/CIT09345.jpg',
+      '/images/includes/DSC04633.jpg',
+      '/images/Our Service/Wedding.jpg',
+    ],
+  },
+  {
+    id: 'festive-celebrations-edit',
+    num: '02',
+    title: 'Festive & Celebrations Edit',
+    category: 'BRIDAL, FESTIVE & BEYOND',
+    tag: 'BRIDAL',
+    concept: 'Celebration & Cocktail',
+    fabric: 'Sequined Georgette, Silk Crepe & Hand-Embellished Drapes',
+    story: 'Festive ensembles, wedding guest looks, sangeet outfits, cocktail dressing and celebration wear.',
+    occasion: 'Sangeet Nights, Cocktail Celebrations & Wedding Guests',
+    image: '/images/includes/DSC04682.jpg',
+    images: [
+      '/images/includes/DSC04682.jpg',
+      '/images/includes/IMG_1406.JPG.jpeg',
+      '/images/includes/DSC04633.jpg',
+    ],
+  },
+  {
+    id: 'indian-heritage-edit',
+    num: '03',
+    title: 'Indian Heritage Edit',
+    category: 'BRIDAL, FESTIVE & BEYOND',
+    tag: 'BRIDAL',
+    concept: 'Handwoven Textiles',
+    fabric: 'Kanjeevaram, Kani Weaves & Handloom Silk',
+    story: 'Sarees, handwoven textiles, Kanjeevaram and Kani weaves, anarkalis, kurta sets and contemporary ethnic wear.',
+    occasion: 'Heritage Gatherings, Pujas & Festive Celebrations',
+    image: '/images/includes/IMG_5321.JPG.jpeg',
+    images: [
+      '/images/includes/IMG_5321.JPG.jpeg',
+      '/images/includes/DSC07159.jpg',
+      '/images/includes/IMG_7136.JPG.jpeg',
+    ],
+  },
+];
+
 export const seedLooks: Look[] = [
   {
     id: 'look-01',

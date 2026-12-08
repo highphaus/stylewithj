@@ -37,13 +37,37 @@ function safeSetItem(key: string, value: string) {
   }
 }
 
+function emitSyncStatus(state: 'saving' | 'saved' | 'error', key: string, message: string) {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(
+    new CustomEvent('swj-sync-status', { detail: { state, key, message } })
+  );
+}
+
 function syncToServer(key: string, data: any) {
   if (typeof window === 'undefined') return;
+  emitSyncStatus('saving', key, `Saving ${key} to cloud database...`);
   fetch('/api/site-data', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ key, data }),
-  }).catch(err => console.warn(`[useSiteData] Failed to sync ${key} to server:`, err));
+  })
+    .then(async (res) => {
+      const json = await res.json().catch(() => null);
+      if (res.ok && json?.success) {
+        emitSyncStatus('saved', key, `Saved & backed up to MongoDB Atlas (${key})`);
+      } else {
+        emitSyncStatus(
+          'error',
+          key,
+          json?.error || `Cloud sync failed for ${key} — saved in this browser only`
+        );
+      }
+    })
+    .catch((err) => {
+      console.warn(`[useSiteData] Failed to sync ${key} to server:`, err);
+      emitSyncStatus('error', key, `Network error syncing ${key} — saved locally only`);
+    });
 }
 
 export function useSiteData() {

@@ -76,8 +76,6 @@ export default function AtelierFooter({ hideCta = false }: AtelierFooterProps) {
             <ul className="flex flex-col gap-2.5 text-white/60 font-light text-xs">
               <li><Link href="/categories" className="hover:text-white transition-colors">Categories</Link></li>
               <li><Link href="/blog" className="hover:text-white transition-colors">Blog</Link></li>
-              <li><Link href="/lookbook" className="hover:text-white transition-colors">Gallery</Link></li>
-              <li><Link href="/services" className="hover:text-white transition-colors">Offerings</Link></li>
               <li><Link href="/connect" className="hover:text-white transition-colors">Connect</Link></li>
             </ul>
           </div>

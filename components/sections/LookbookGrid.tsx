@@ -4,17 +4,17 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLooks } from '@/lib/use-looks';
-import { Look, seedLooks } from '@/lib/looks-data';
+import { Look, seedLooks, contemporaryCategoryEdits, resortDestinationEdits, bridalFestiveEdits } from '@/lib/looks-data';
 
 interface AutoCarouselProps {
   images: string[];
   title: string;
-  category: string;
   globalIdx: number;
   onOpenStory: () => void;
+  onPrefetch?: () => void;
 }
 
-function CuratedLookCardCarousel({ images, title, category, globalIdx, onOpenStory }: AutoCarouselProps) {
+function CuratedLookCardCarousel({ images, title, globalIdx, onOpenStory, onPrefetch }: AutoCarouselProps) {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const list = images && images.length > 0 ? images : ['/images/includes/IMG_0271.JPG.jpeg'];
@@ -49,7 +49,10 @@ function CuratedLookCardCarousel({ images, title, category, globalIdx, onOpenSto
   return (
     <div
       onClick={onOpenStory}
-      onMouseEnter={() => setIsPaused(true)}
+      onMouseEnter={() => {
+        setIsPaused(true);
+        onPrefetch?.();
+      }}
       onMouseLeave={() => setIsPaused(false)}
       className="relative aspect-[3/4] w-full overflow-hidden bg-black/5 cursor-pointer select-none group"
       title={`Click to view ${title}`}
@@ -76,16 +79,6 @@ function CuratedLookCardCarousel({ images, title, category, globalIdx, onOpenSto
 
       {/* Matching Editorial Overlay */}
       <div className="subpage-image-overlay" />
-
-      {/* Top Floating Category Badge */}
-      <div className="absolute top-4 left-4 z-10 bg-black/80 backdrop-blur-md text-white px-3 py-1 text-[8px] tracking-[0.3em] font-mono uppercase font-semibold border border-white/10 rounded-xs">
-        {category}
-      </div>
-
-      {/* Top Right Counter Indicator (e.g. 01 / 03) */}
-      <div className="absolute top-4 right-4 z-10 bg-black/70 backdrop-blur-md text-white px-2 py-0.5 text-[8px] tracking-[0.15em] font-mono rounded-xs border border-white/10 font-medium">
-        0{currentIdx + 1}/0{list.length}
-      </div>
 
       {/* Left/Right Click Nav Arrows (visible on hover) */}
       {list.length > 1 && (
@@ -136,62 +129,44 @@ function CuratedLookCardCarousel({ images, title, category, globalIdx, onOpenSto
 }
 
 interface RowHeadingInfo {
-  num: string;
-  kicker: string;
   title: string;
   subtitle: string;
 }
 
 const ROW_HEADINGS: RowHeadingInfo[] = [
   {
-    num: '01',
-    kicker: 'CONTEMPORARY & WORKWEAR',
-    title: 'Modern Daywear & Tailored Posture',
-    subtitle: 'Everyday elegance, bias-cut drapes, and effortless daily confidence.',
+    title: 'Contemporary Dressing',
+    subtitle: 'A curated expression of modern femininity, versatile silhouettes and understated elegance.',
   },
   {
-    num: '02',
-    kicker: 'RESORT & TWILIGHT',
-    title: 'Resort Escapes & Dramatic Eveningwear',
-    subtitle: 'Fluid coastal gowns, destination capsules, and sculpted cocktail lines.',
+    title: 'Resort & Destination Wear',
+    subtitle: 'Effortless elegance for escapes, holidays and unforgettable destinations.',
   },
   {
-    num: '03',
-    kicker: 'BESPOKE & HERITAGE',
-    title: 'Executive Architecture & Heritage Drapes',
-    subtitle: 'Precision proportion balancing, heritage handlooms, and executive presence.',
-  },
-  {
-    num: '04',
-    kicker: 'GRAND OCCASIONS & BRIDAL',
-    title: 'Celebration Grandeur & Haute Trousseau',
-    subtitle: 'Intricate wedding ensembles, luxury party silhouettes, and milestone moments.',
-  },
-  {
-    num: '05',
-    kicker: 'COCKTAILS & STATEMENT EDITS',
-    title: 'Architectural Glamour & Column Silhouettes',
-    subtitle: 'Sharp eveningwear, gala showstoppers, and contemporary black-tie statements.',
+    title: 'Bridal, Festive & Beyond',
+    subtitle: "Thoughtfully styled looks for life's most special moments, from grand celebrations to intimate gatherings.",
   },
 ];
 
 export default function LookbookGrid() {
-  const [expandedLookIdx, setExpandedLookIdx] = useState<number | null>(null);
-  const { looks, isLoaded } = useLooks();
+  const { looks } = useLooks();
   const router = useRouter();
 
   const handleOpenLookStory = (look: Look) => {
     router.push(`/lookbook/${look.id}`);
   };
 
-  // Curated 5 rows (15 premier looks, removing Part 6 to 10)
-  const displayedLooks = looks.slice(0, 15);
-
-  // Group looks into rows of 3
-  const rows: Look[][] = [];
-  for (let i = 0; i < displayedLooks.length; i += 3) {
-    rows.push(displayedLooks.slice(i, i + 3));
-  }
+  // Row 1: Contemporary Dressing (4 cards); Row 2: Resort & Destination Wear (3 cards); Row 3: Bridal, Festive & Beyond (3 cards)
+  const firstRowLooks = contemporaryCategoryEdits.map(
+    (edit) => looks.find((l) => l.id === edit.id) || edit
+  );
+  const secondRowLooks = resortDestinationEdits.map(
+    (edit) => looks.find((l) => l.id === edit.id) || edit
+  );
+  const thirdRowLooks = bridalFestiveEdits.map(
+    (edit) => looks.find((l) => l.id === edit.id) || edit
+  );
+  const rows: Look[][] = [firstRowLooks, secondRowLooks, thirdRowLooks];
 
   return (
     <section className="w-full bg-[#FAF9F6] text-[#1A1A1A] py-16 sm:py-24 px-6 sm:px-12 lg:px-20 border-b border-black/10">
@@ -219,14 +194,6 @@ export default function LookbookGrid() {
                   {/* Distinct Row Heading */}
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 sm:pb-6 border-b border-black/15">
                     <div>
-                      <div className="flex items-center gap-2.5 mb-2">
-                        <span className="px-2.5 py-0.5 bg-[#1A1A1A] text-white font-mono text-[8px] tracking-[0.2em] uppercase font-bold rounded-xs">
-                          ROW {rowInfo.num}
-                        </span>
-                        <span className="font-mono text-[8.5px] sm:text-[9.5px] tracking-[0.35em] uppercase text-black/50 font-semibold">
-                          ✦ {rowInfo.kicker}
-                        </span>
-                      </div>
                       <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-[#1A1A1A]">
                         {rowInfo.title}
                       </h3>
@@ -236,12 +203,11 @@ export default function LookbookGrid() {
                     </p>
                   </div>
 
-                  {/* 3 Images Grid for This Row */}
+                  {/* 3 Cards Grid for Each Category Row */}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
                     <AnimatePresence mode="popLayout">
                       {rowLooks.map((look, chunkIdx) => {
                         const globalIdx = rowIdx * 3 + chunkIdx;
-                        const isExpanded = expandedLookIdx === globalIdx;
 
                         return (
                           <motion.div
@@ -251,65 +217,26 @@ export default function LookbookGrid() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.96 }}
                             transition={{ duration: 0.4, ease: "easeOut" }}
-                            className="group bg-[#EFECE6] border border-black/10 rounded-xs overflow-hidden flex flex-col justify-between shadow-[0_4px_25px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_35px_rgba(0,0,0,0.06)] transition-all duration-500"
+                            className="group bg-[#EFECE6] border border-black/10 rounded-xs overflow-hidden flex flex-col shadow-[0_4px_25px_rgba(0,0,0,0.02)] hover:shadow-[0_12px_35px_rgba(0,0,0,0.06)] transition-all duration-500"
                           >
                             {/* Auto-scrolling 3-image carousel card */}
                             <CuratedLookCardCarousel
-                              images={look.images && look.images.length > 0 ? look.images : (seedLooks.find(s => s.id === look.id)?.images || [look.image])}
+                              images={look.images && look.images.length > 0 ? look.images : ([...contemporaryCategoryEdits, ...resortDestinationEdits, ...bridalFestiveEdits, ...seedLooks].find(s => s.id === look.id)?.images || [look.image])}
                               title={look.title}
-                              category={look.category}
                               globalIdx={globalIdx}
                               onOpenStory={() => handleOpenLookStory(look)}
+                              onPrefetch={() => router.prefetch(`/lookbook/${look.id}`)}
                             />
 
-                            {/* Look Metadata & Drawer Toggle */}
-                            <div className="p-6 flex flex-col gap-4 bg-[#FAF9F6]">
-                              <div className="flex items-center justify-end">
-                                <span className="font-mono text-[9px] tracking-[0.2em] text-black/50 uppercase font-semibold">
-                                  {look.concept}
-                                </span>
-                              </div>
-
+                            {/* Look Metadata */}
+                            <div className="p-6 flex-1 flex flex-col gap-3 bg-[#FAF9F6]">
                               <h4 className="font-serif text-xl sm:text-2xl font-light text-[#1A1A1A] leading-snug">
                                 {look.title}
                               </h4>
 
-                              <p className="font-sans text-xs text-black/75 leading-relaxed font-light line-clamp-2">
+                              <p className="font-sans text-xs text-black/75 leading-relaxed font-light">
                                 {look.story}
                               </p>
-
-                              {/* Expandable Details Button */}
-                              <button
-                                onClick={() => setExpandedLookIdx(isExpanded ? null : globalIdx)}
-                                className="pt-3 border-t border-black/10 flex items-center justify-between text-[9px] tracking-[0.25em] font-mono uppercase text-black/70 hover:text-black font-semibold transition-colors"
-                              >
-                                <span>{isExpanded ? 'Hide Specs −' : 'View Fabric & Styling Specs +'}</span>
-                                <span className="text-xs">{isExpanded ? '↑' : '↓'}</span>
-                              </button>
-
-                              {/* Expandable Specs Panel */}
-                              <AnimatePresence>
-                                {isExpanded && (
-                                  <motion.div
-                                    initial={{ height: 0, opacity: 0 }}
-                                    animate={{ height: 'auto', opacity: 1 }}
-                                    exit={{ height: 0, opacity: 0 }}
-                                    transition={{ duration: 0.3 }}
-                                    className="overflow-hidden pt-2 flex flex-col gap-2 border-t border-black/10 text-[10px] font-sans"
-                                  >
-                                    <div className="flex flex-col gap-1 bg-[#EFECE6] p-3 rounded-xs">
-                                      <span className="font-mono text-[8px] tracking-[0.25em] uppercase text-black/40 font-bold">FABRIC COMPOSITION</span>
-                                      <span className="font-sans text-xs text-black/85 font-medium">{look.fabric}</span>
-                                    </div>
-                                    <button
-                                      onClick={() => handleOpenLookStory(look)}
-                                      className="mt-1 w-full text-center py-2 bg-black text-white text-[9px] tracking-[0.25em] uppercase font-mono font-semibold hover:bg-black/85 transition-colors rounded-xs"
-                                    >
-                                      Open Image & Story Panel
-                                    </button>
-                                  </motion.div>
-                                )}
-                              </AnimatePresence>
                             </div>
 
                           </motion.div>
