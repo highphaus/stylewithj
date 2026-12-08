@@ -7,13 +7,36 @@ import { Look, seedLooks } from './looks-data';
 
 const STORAGE_KEY = 'swj_looks_v3';
 
+function emitLooksSyncStatus(state: 'saving' | 'saved' | 'error', message: string) {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(
+    new CustomEvent('swj-sync-status', { detail: { state, key: 'looks', message } })
+  );
+}
+
 function syncLooksToServer(updated: Look[]) {
   if (typeof window === 'undefined') return;
+  emitLooksSyncStatus('saving', 'Saving gallery changes to cloud database...');
   fetch('/api/site-data', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ key: 'looks', data: updated }),
-  }).catch(err => console.warn('[useLooks] Failed to sync looks to server:', err));
+  })
+    .then(async (res) => {
+      const json = await res.json().catch(() => null);
+      if (res.ok && json?.success) {
+        emitLooksSyncStatus('saved', 'Gallery & look edits synced to MongoDB Atlas');
+      } else {
+        emitLooksSyncStatus(
+          'error',
+          json?.error || 'Cloud sync failed for looks — saved in this browser only'
+        );
+      }
+    })
+    .catch((err) => {
+      console.warn('[useLooks] Failed to sync looks to server:', err);
+      emitLooksSyncStatus('error', 'Network error syncing gallery — saved locally only');
+    });
 }
 
 export function useLooks() {
@@ -85,6 +108,20 @@ export function useLooks() {
     });
   }, []);
 
+  const upsertLook = useCallback((lookObj: Look) => {
+    setLooks(prev => {
+      const exists = prev.some(l => l.id === lookObj.id);
+      const updated = exists
+        ? prev.map(l => l.id === lookObj.id ? { ...l, ...lookObj } : l)
+        : [lookObj, ...prev];
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      } catch { /* ignore quota */ }
+      syncLooksToServer(updated);
+      return updated;
+    });
+  }, []);
+
   const deleteLook = useCallback((id: string) => {
     setLooks(prev => {
       const updated = prev.filter(l => l.id !== id);
@@ -104,5 +141,5 @@ export function useLooks() {
     save(seedLooks);
   }, [save]);
 
-  return { looks, isLoaded, addLook, updateLook, deleteLook, getLook, resetToSeed };
+  return { looks, isLoaded, addLook, updateLook, upsertLook, deleteLook, getLook, resetToSeed };
 }
